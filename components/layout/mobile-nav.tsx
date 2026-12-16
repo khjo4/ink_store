@@ -130,8 +130,8 @@ export function MobileNav() {
   }
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border/50 bg-background pb-[env(safe-area-inset-bottom)] md:hidden">
-      <div className="flex items-center justify-around px-1 py-2">
+    <nav className="fixed inset-x-3 bottom-3 z-50 md:hidden">
+      <div className="flex items-center justify-around rounded-2xl border border-border/70 bg-card/95 px-1 py-1.5 shadow-[0_16px_40px_-20px_rgba(17,17,17,0.55)] backdrop-blur-xl">
         {navItems.map((item) => {
           const isActive =
             !item.external &&

@@ -195,7 +195,7 @@ useEffect(() => {
                 loading="eager"
                 fetchPriority="high"
               />
-              <span className="text-2xl font-bold text-gradient">INK STORE</span>
+              <span className="font-display text-2xl font-bold tracking-tight">INK STORE</span>
             </Link>
           </div>
         </div>
@@ -205,20 +205,19 @@ useEffect(() => {
 
   return (
     <>
-     {/* Announcement Bar */}
-{settings?.announcementActive && settings?.announcement && (
-  <div className="bg-primary text-primary-foreground py-2.5 px-4 text-center text-sm tracking-wide">
-    <p className="text-balance">{settings.announcement}</p>
-  </div>
-)}
+      <div className="cmyk-bar h-1" />
+      {settings?.announcementActive && settings?.announcement && (
+        <div className="bg-[#111111] px-4 py-2.5 text-center text-sm tracking-wide text-white">
+          <p className="text-balance">{settings.announcement}</p>
+        </div>
+      )}
 
-      {/* Main Header */}
       <header
         className={cn(
           'sticky top-0 z-50 w-full transition-all duration-300',
           isScrolled
-            ? 'glass-strong shadow-[0_8px_30px_-18px_oklch(0.28_0.06_264/0.4)] py-2'
-            : 'border-b border-border/40 bg-background py-2.5 md:border-b-0 md:bg-background/80 md:py-4 md:backdrop-blur-md'
+            ? 'border-b border-border/60 bg-background/90 py-2 shadow-[0_10px_30px_-24px_rgba(17,17,17,0.45)] backdrop-blur-xl'
+            : 'border-b border-transparent bg-background/70 py-3 backdrop-blur-md md:py-4'
         )}
       >
         <div className="container mx-auto px-3 sm:px-4">
@@ -358,7 +357,7 @@ useEffect(() => {
                 loading="eager"
                 fetchPriority="high"
               />
-              <span className="truncate text-base font-bold text-gradient sm:text-2xl md:text-3xl">
+              <span className="font-display truncate text-base font-bold tracking-tight sm:text-2xl">
                 {storeNameEn}
               </span>
             </Link>
@@ -370,7 +369,7 @@ useEffect(() => {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    'text-sm font-medium transition-colors hover:text-primary relative',
+                    'relative text-sm font-medium transition-colors hover:text-primary after:absolute after:-bottom-1 after:inset-x-0 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform hover:after:scale-x-100',
                     pathname === link.href
                       ? 'text-primary'
                       : 'text-foreground'

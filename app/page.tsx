@@ -1,59 +1,11 @@
 'use client'
 
 import { useState, useEffect, useLayoutEffect } from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
-import { ArrowLeft, Sparkles, Truck, Shield, DollarSign, Palette, PenLine, FileCheck, Printer } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
-import { ProductCard } from '@/components/product-card'
-import { StoreImage } from '@/components/store-image'
-import { cn } from '@/lib/utils'
+import { HomeStudio } from '@/components/store/home-studio'
 import type { Product, Currency } from '@/lib/types'
 import type { Category } from '@/lib/types'
-
-const orderSteps = [
-  {
-    step: '1',
-    icon: Palette,
-    title: 'اختاري التصميم',
-    description: 'تصفّحي المتجر واختاري التوزيعات، أو الدفتر والكتاب الذي يناسب مناسبتك.',
-    badge: 'bg-primary text-primary-foreground',
-    iconWrap: 'bg-primary/10 text-primary',
-  },
-  {
-    step: '2',
-    icon: PenLine,
-    title: 'خصّصيه',
-    description: 'أرسلي الاسم، التاريخ، المناسبة، والألوان التي تحبينها لنجهّز التفاصيل على ذوقك.',
-    badge: 'bg-accent text-accent-foreground',
-    iconWrap: 'bg-accent/25 text-foreground',
-  },
-  {
-    step: '3',
-    icon: FileCheck,
-    title: 'نرسل لك نموذجاً',
-    description: 'قبل الطباعة يصلك نموذج للموافقة. راجعيه وعدّلي ما يلزم قبل أن نبدأ.',
-    badge: 'bg-maroon/15 text-maroon ring-1 ring-maroon/25',
-    iconWrap: 'bg-maroon/10 text-maroon',
-  },
-  {
-    step: '4',
-    icon: Printer,
-    title: 'نطبع ونوصّل',
-    description: 'بعد موافقتك نطبع الطلب بعناية ونوصّله إلى عنوانك.',
-    badge: 'bg-foreground text-background',
-    iconWrap: 'bg-primary/10 text-primary',
-  },
-]
-
-const features = [
-  { icon: Sparkles, title: 'طباعة حسب الطلب', description: 'دفاتر وكتب بتصميمك' },
-  { icon: Truck, title: 'شحن سريع', description: 'توصيل لجميع المحافظات' },
-  { icon: Shield, title: 'دفع يناسبك', description: 'عند الاستلام أو تحويل' },
-  { icon: DollarSign, title: 'لكل مناسبة', description: 'أعراس، مواليد، وأعياد' },
-]
 
 // ================================================
 // تم إزالة getCurrencyLocal و formatPriceLocal
@@ -165,8 +117,8 @@ useEffect(() => {
     return (
       <>
         <Header />
-        <main className="min-h-screen py-16 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary" />
+        <main className="flex min-h-screen items-center justify-center">
+          <div className="h-12 w-12 animate-spin rounded-full border-b-2 border-primary" />
         </main>
         <Footer />
       </>
@@ -176,247 +128,14 @@ useEffect(() => {
   return (
     <>
       <Header />
-
-      <main className="min-h-screen">
-        {/* Hero Section */}
-        <section className="relative flex min-h-[70vh] items-center overflow-hidden md:min-h-[78vh]">
-          <div className="absolute inset-0 bg-linear-to-bl from-mist/80 via-background to-paper/90 md:from-mist md:to-paper" />
-          {/* Decorative orbs — desktop only (blur orbs cause banding on phones) */}
-          <div className="pointer-events-none absolute inset-0 hidden opacity-40 md:block">
-            <div className="absolute top-16 inset-e-10 h-72 w-72 animate-[loginOrbFloat_12s_ease-in-out_infinite] rounded-full bg-primary/15 blur-3xl" />
-            <div className="absolute bottom-10 inset-s-8 h-96 w-96 animate-[loginOrbFloat_14s_ease-in-out_infinite] rounded-full bg-accent/20 blur-3xl [animation-delay:-5s]" />
-          </div>
-
-          <div className="container relative z-10 mx-auto px-4 py-16 md:py-20">
-            <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-              <div className="relative order-1 animate-slide-up lg:order-2">
-                <div className="relative mx-auto aspect-3/4 w-full max-w-56 sm:max-w-[16rem] md:max-w-[18rem]">
-                  <div className="absolute inset-0 rotate-2 rounded-4xl bg-linear-to-br from-primary/15 to-accent/20" />
-                  <div className="absolute inset-0 overflow-hidden rounded-4xl border border-border/40 bg-card/50 shadow-[0_30px_80px_-40px_oklch(0.3_0.06_264/0.45)] backdrop-blur-sm">
-                    <Image
-                      src="/ink-mark.png"
-                      alt="INK STORE"
-                      fill
-                      sizes="(max-width: 640px) 14rem, (max-width: 768px) 16rem, 18rem"
-                      className="object-contain p-6 md:p-8"
-                      loading="eager"
-                      fetchPriority="high"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="order-2 animate-fade-in text-center lg:order-1 lg:text-start">
-                <h1 className="mb-5 text-balance text-4xl font-bold leading-[1.15] tracking-tight md:text-5xl lg:text-[3.25rem]">
-                  {heroTitle}
-                </h1>
-                <p className="mx-auto mb-9 max-w-xl text-pretty text-lg text-muted-foreground md:text-xl lg:mx-0">
-                  {heroSubtitle}
-                </p>
-                <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4 lg:justify-start">
-                  <Button asChild size="lg" className="gap-2">
-                    <Link href="/shop">
-                      تسوقي الآن <ArrowLeft className="h-5 w-5" />
-                    </Link>
-                  </Button>
-                  <Button asChild variant="outline" size="lg">
-                    <Link href="/shop?filter=new">المجموعة الجديدة</Link>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Features */}
-        <section className="border-y border-border/60 bg-card py-10 md:bg-card/60 md:backdrop-blur-sm">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-8">
-              {features.map((feature) => (
-                <div key={feature.title} className="flex flex-col items-center px-2 py-2 text-center">
-                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10">
-                    <feature.icon className="h-5 w-5 text-primary" />
-                  </div>
-                  <h3 className="mb-1 text-sm font-semibold md:text-base">{feature.title}</h3>
-                  <p className="text-xs text-muted-foreground md:text-sm">{feature.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Categories */}
-        <section className="page-section">
-          <div className="container mx-auto px-4">
-            <div className="mb-8 flex items-end justify-between gap-4">
-              <div>
-                <h2 className="section-title">تسوّقي حسب المناسبة</h2>
-                <p className="section-subtitle">أعراس، مواليد، أعياد، دفاتر، ودعوات</p>
-              </div>
-              <Button variant="ghost" asChild className="hidden gap-1 sm:flex">
-                <Link href="/shop">
-                  عرض الكل <ArrowLeft className="h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-              {categories.map((category) => (
-                <Link
-                  key={category.id}
-                  href={`/shop?category=${category.slug}`}
-                  className="group relative aspect-3/4 overflow-hidden rounded-2xl hover-lift"
-                >
-                  <StoreImage
-                    src={category.image}
-                    fallbackSrc="/placeholder.svg"
-                    alt={category.name}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-linear-to-t from-foreground/75 via-foreground/15 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-3 text-primary-foreground md:p-4">
-                    <h3 className="text-base font-semibold md:text-lg">{category.name}</h3>
-                    <p className="text-xs opacity-80 md:text-sm">{category.productCount} منتج</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Featured Products */}
-        <section className="page-section bg-secondary/40">
-          <div className="container mx-auto px-4">
-            <div className="mb-8 flex items-end justify-between gap-4">
-              <div>
-                <h2 className="section-title">منتجات مميزة</h2>
-                <p className="section-subtitle">اختيارات مميزة لك</p>
-              </div>
-              <Button variant="ghost" asChild className="gap-1">
-                <Link href="/shop">
-                  عرض الكل <ArrowLeft className="h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
-              {featuredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Best Sellers & New Arrivals */}
-        <section className="page-section">
-          <div className="container mx-auto px-4">
-            <div className="grid gap-12 lg:grid-cols-2 lg:gap-14">
-              <div>
-                <div className="mb-6 flex items-center justify-between">
-                  <h2 className="text-xl font-bold tracking-tight md:text-2xl">الأكثر مبيعاً</h2>
-                  <Button variant="ghost" size="sm" asChild className="gap-1">
-                    <Link href="/shop?filter=bestseller">
-                      المزيد <ArrowLeft className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                </div>
-                <div className="grid grid-cols-2 gap-3 md:gap-4">
-                  {bestSellers.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                  ))}
-                </div>
-              </div>
-              <div>
-                <div className="mb-6 flex items-center justify-between">
-                  <h2 className="text-xl font-bold tracking-tight md:text-2xl">وصل حديثاً</h2>
-                  <Button variant="ghost" size="sm" asChild className="gap-1">
-                    <Link href="/shop?filter=new">
-                      المزيد <ArrowLeft className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                </div>
-                <div className="grid grid-cols-2 gap-3 md:gap-4">
-                  {newArrivals.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* How to order */}
-        <section className="page-section bg-card/50">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto mb-10 max-w-2xl text-center">
-              <h2 className="section-title">كيف بتطلبي؟</h2>
-              <p className="section-subtitle">
-                أربع خطوات من اختيار التصميم حتى يوصل طلبك.
-              </p>
-            </div>
-            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-              {orderSteps.map((step) => (
-                <li key={step.step} className="store-surface flex flex-col p-5 md:p-6">
-                  <div className="mb-4 flex items-center justify-between gap-3">
-                    <span
-                      className={cn(
-                        'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold',
-                        step.badge
-                      )}
-                    >
-                      {step.step}
-                    </span>
-                    <span
-                      className={cn(
-                        'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl',
-                        step.iconWrap
-                      )}
-                    >
-                      <step.icon className="h-5 w-5" aria-hidden />
-                    </span>
-                  </div>
-                  <h3 className="mb-2 text-base font-bold">{step.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{step.description}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-10 text-center">
-              <Button asChild size="lg" className="gap-2">
-                <Link href="/shop">
-                  ابدئي من المتجر <ArrowLeft className="h-5 w-5" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="pb-16 pt-2 md:pb-20">
-          <div className="container mx-auto px-4">
-            <div className="relative overflow-hidden rounded-4xl gradient-primary p-8 text-primary-foreground md:p-12">
-              <div className="absolute -inset-s-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
-              <div className="absolute -bottom-16 -inset-e-8 h-48 w-48 rounded-full bg-black/10 blur-2xl" />
-              <div className="relative z-10 mx-auto max-w-2xl text-center">
-                <h2 className="mb-3 text-2xl font-bold md:text-3xl">جهّزي مناسبتك مع إنك ستور</h2>
-                <p className="mb-7 text-primary-foreground/85">
-                  اختاري توزيعات الحفلة، أو اطلبي دفتراً وكتاباً يُطبع باسم من تحبين.
-                </p>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="secondary"
-                  className="bg-white text-primary hover:bg-white/90"
-                >
-                  <Link href="/shop">تسوقي الآن</Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
+      <HomeStudio
+        heroTitle={heroTitle}
+        heroSubtitle={heroSubtitle}
+        categories={categories}
+        featuredProducts={featuredProducts}
+        bestSellers={bestSellers}
+        newArrivals={newArrivals}
+      />
       <Footer />
     </>
   )

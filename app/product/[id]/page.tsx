@@ -308,7 +308,7 @@ export default function ProductPage() {
     <>
       <Header />
 
-      <main className="min-h-screen py-8">
+      <main className="store-canvas min-h-screen py-8 md:py-12">
         <div className="container mx-auto px-4">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
@@ -327,7 +327,7 @@ export default function ProductPage() {
             {/* Images */}
             <div className="min-w-0 w-full space-y-4">
               <div
-                className="relative w-full overflow-hidden rounded-2xl bg-muted"
+                className="relative w-full overflow-hidden rounded-3xl bg-mist crop-marks"
                 style={{ aspectRatio: '4 / 5' }}
               >
                 <StoreImage
@@ -407,7 +407,7 @@ export default function ProductPage() {
                 <p className="text-sm text-muted-foreground mb-2">
                   {getCategoryName(product.category)}
                 </p>
-                <h1 className="text-2xl md:text-3xl font-bold mb-2">{product.name}</h1>
+                <h1 className="font-display mb-2 text-2xl font-bold md:text-4xl">{product.name}</h1>
                 <p className="text-sm text-muted-foreground">{product.nameEn}</p>
               </div>
 

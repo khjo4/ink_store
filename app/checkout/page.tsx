@@ -583,7 +583,7 @@ const selectedPaymentMethod = paymentMethods.find(m => m.id === selectedPayment)
     <>
       <Header />
 
-      <main className="min-h-screen py-8">
+      <main className="store-canvas min-h-screen py-8 md:py-12">
         <div className="container mx-auto px-4">
           <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
             <Link href="/cart" className="hover:text-primary">السلة</Link>

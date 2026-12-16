@@ -182,13 +182,12 @@ export function ProductCard({ product, className, priority = false }: ProductCar
       ref={cardRef}
       href={`/product/${productId}`}
       className={cn(
-        'group block overflow-hidden rounded-2xl border border-border/50 bg-card/90 shadow-[0_1px_0_oklch(0_0_0/0.03)] transition-all duration-300 hover:border-primary/25 hover:shadow-[0_18px_40px_-28px_oklch(0.35_0.04_20/0.4)]',
+        'group block overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_14px_36px_-28px_rgba(17,17,17,0.55)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_40px_-24px_rgba(25,56,127,0.38)]',
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8',
-        'transition-all duration-500 ease-out',
         className
       )}
     >
-      <div className="relative aspect-4/5 overflow-hidden bg-secondary/40">
+      <div className="relative aspect-4/5 overflow-hidden bg-mist crop-marks">
         <StoreImage
           src={product.images?.[0]}
           fallbackSrc={placeholderImage}
@@ -243,7 +242,7 @@ export function ProductCard({ product, className, priority = false }: ProductCar
         {product.stock > 0 && product.stock < 5 && (
           <p className="mt-1 text-xs text-orange-600">متبقي {product.stock} قطع فقط!</p>
         )}
-        <h3 className="mb-2 line-clamp-2 text-sm font-semibold leading-snug transition-colors group-hover:text-primary">
+        <h3 className="font-display mb-2 line-clamp-2 text-sm font-bold leading-snug transition-colors group-hover:text-primary">
           {product.name}
         </h3>
         <div className="flex flex-wrap items-baseline gap-2">

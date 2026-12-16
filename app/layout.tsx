@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Cairo, Geist_Mono } from 'next/font/google'
+import { Cairo, Geist_Mono, Noto_Kufi_Arabic } from 'next/font/google'
 import { Toaster } from 'sonner'
 import { MobileNav } from '@/components/layout/mobile-nav'
 import { BRAND_NAME_AR, BRAND_NAME_EN, LOGO_FULL } from '@/lib/brand'
@@ -18,6 +18,13 @@ const cairo = Cairo({
 const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-geist-mono',
+})
+
+const kufi = Noto_Kufi_Arabic({
+  subsets: ['arabic'],
+  weight: ['500', '600', '700'],
+  variable: '--font-kufi',
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -80,7 +87,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ar" dir="rtl" className={`${cairo.variable} ${geistMono.variable}`}>
+    <html lang="ar" dir="rtl" className={`${cairo.variable} ${kufi.variable} ${geistMono.variable}`}>
       <body className={`${cairo.className} font-sans antialiased min-h-screen pb-20 md:pb-0`}>
         {children}
         <MobileNav />

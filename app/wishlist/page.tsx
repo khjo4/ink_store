@@ -102,10 +102,10 @@ export default function WishlistPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen py-8 md:py-12">
+      <main className="store-canvas min-h-screen py-8 md:py-12">
         <div className="container mx-auto px-4">
           <div className="mb-8">
-            <h1 className="mb-2 text-2xl font-bold tracking-tight md:text-3xl">قائمة الأمنيات</h1>
+            <h1 className="font-display mb-2 text-2xl font-bold tracking-tight md:text-4xl">قائمة الأمنيات</h1>
             <p className="text-muted-foreground">{wishlistProducts.length} منتج</p>
           </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">

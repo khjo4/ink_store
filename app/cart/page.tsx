@@ -354,11 +354,11 @@ export default function CartPage() {
     <>
       <Header />
 
-      <main className="min-h-screen py-8">
+      <main className="store-canvas min-h-screen py-8 md:py-12">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h1 className="text-2xl md:text-3xl font-bold mb-2">سلة التسوق</h1>
+              <h1 className="font-display mb-2 text-2xl font-bold md:text-4xl">سلة التسوق</h1>
               <p className="text-muted-foreground">{cartItems.length} منتج</p>
             </div>
             <Button variant="ghost" onClick={handleClearCart} className="text-destructive">

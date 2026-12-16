@@ -352,11 +352,10 @@ useEffect(() => {
     <>
       <Header />
 
-      <main className="min-h-screen py-8 md:py-12">
+      <main className="store-canvas min-h-screen py-8 md:py-12">
         <div className="container mx-auto px-4">
-          {/* Header */}
           <div className="mb-8">
-            <h1 className="mb-2 text-3xl font-bold tracking-tight">المتجر</h1>
+            <h1 className="font-display mb-2 text-3xl font-bold tracking-tight md:text-4xl">المتجر</h1>
             <p className="text-muted-foreground">
               توزيعات المناسبات والدفاتر المطبوعة حسب الطلب
               {' · '}
