@@ -3,42 +3,14 @@
 import { useState, useEffect, useLayoutEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, Sparkles, Truck, Shield, ChevronLeft, ChevronRight, Star, DollarSign } from 'lucide-react'
+import { ArrowLeft, Sparkles, Truck, Shield, DollarSign } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { ProductCard } from '@/components/product-card'
 import { StoreImage } from '@/components/store-image'
-import { cn } from '@/lib/utils'
 import type { Product, Currency } from '@/lib/types'
 import type { Category } from '@/lib/types'
-
-const testimonials = [
-  {
-    id: 1,
-    name: 'لينا',
-    location: 'دمشق',
-    rating: 5,
-    text: 'توزيعات العرس وصلت مرتبة والطباعة واضحة. ضيوفي سألوا من أين طلبتها.',
-    avatar: '/image/art/art1.jpg',
-  },
-  {
-    id: 2,
-    name: 'سارة',
-    location: 'حلب',
-    rating: 5,
-    text: 'طلبت دفاتر بأسماء الفريق، والتصميم طلع أقرب مما تخيلت.',
-    avatar: '/image/art/art2.jpg',
-  },
-  {
-    id: 3,
-    name: 'هدى',
-    location: 'اللاذقية',
-    rating: 4,
-    text: 'توزيعات عيد الميلاد وصلت في وقتها، والتغليف كان أنيقاً.',
-    avatar: '/image/art/art3.jpg',
-  },
-]
 
 const features = [
   { icon: Sparkles, title: 'طباعة حسب الطلب', description: 'دفاتر وكتب بتصميمك' },
@@ -59,7 +31,6 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true)
   const [currency, setCurrency] = useState<Currency>('USD')
   const [settings, setSettings] = useState<any>(null)
-  const [currentTestimonial, setCurrentTestimonial] = useState(0)
   const [categories, setCategories] = useState<Category[]>([])
 
   // لا تسمح للمتصفح باستعادة موضع التمرير القديم عند تحديث الصفحة.
@@ -145,14 +116,6 @@ useEffect(() => {
     }
     window.addEventListener('currencyChanged', handleCurrencyChange)
     return () => window.removeEventListener('currencyChanged', handleCurrencyChange)
-  }, [])
-
-  // التنقل التلقائي في آراء العملاء
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length)
-    }, 5000)
-    return () => clearInterval(timer)
   }, [])
 
   const heroTitle =
@@ -348,86 +311,8 @@ useEffect(() => {
           </div>
         </section>
 
-        {/* Testimonials */}
-        <section className="page-section bg-card/50">
-          <div className="container mx-auto px-4">
-            <div className="mb-10 text-center">
-              <h2 className="section-title">ماذا تقول عميلاتنا</h2>
-              <p className="section-subtitle">آراء حقيقية من عميلاتنا</p>
-            </div>
-            <div className="relative mx-auto max-w-2xl">
-              <div className="overflow-hidden">
-                <div
-                  className="flex transition-transform duration-500"
-                  style={{ transform: `translateX(${currentTestimonial * 100}%)` }}
-                >
-                  {testimonials.map((testimonial) => (
-                    <div key={testimonial.id} className="w-full shrink-0 px-1">
-                      <div className="store-surface px-6 py-10 text-center md:px-10">
-                        <div className="mx-auto mb-4 h-16 w-16 overflow-hidden rounded-full bg-primary/10 ring-4 ring-primary/10">
-                          <Image
-                            src={testimonial.avatar}
-                            alt={testimonial.name}
-                            width={64}
-                            height={64}
-                            sizes="64px"
-                            className="h-16 w-16 object-cover"
-                            loading="lazy"
-                          />
-                        </div>
-                        <div className="mb-4 flex items-center justify-center gap-1">
-                          {[...Array(testimonial.rating)].map((_, i) => (
-                            <Star key={i} className="h-4 w-4 fill-accent text-accent" />
-                          ))}
-                        </div>
-                        <p className="mb-5 text-pretty text-lg leading-relaxed">{testimonial.text}</p>
-                        <p className="font-semibold">{testimonial.name}</p>
-                        <p className="text-sm text-muted-foreground">{testimonial.location}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="mt-6 flex items-center justify-center gap-2">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() =>
-                    setCurrentTestimonial((prev) =>
-                      prev === 0 ? testimonials.length - 1 : prev - 1
-                    )
-                  }
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </Button>
-                {testimonials.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrentTestimonial(i)}
-                    className={cn(
-                      'h-2 rounded-full transition-all',
-                      i === currentTestimonial
-                        ? 'w-6 bg-primary'
-                        : 'w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50'
-                    )}
-                  />
-                ))}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() =>
-                    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length)
-                  }
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* CTA */}
-        <section className="pb-16 pt-4 md:pb-20">
+        <section className="pb-16 pt-2 md:pb-20">
           <div className="container mx-auto px-4">
             <div className="relative overflow-hidden rounded-4xl gradient-primary p-8 text-primary-foreground md:p-12">
               <div className="absolute -inset-s-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
