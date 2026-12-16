@@ -646,6 +646,106 @@
   }
 }
 
+.hero-logo-stage {
+  padding: 1.75rem 0.5rem;
+}
+
+.hero-logo-bob {
+  animation: heroBob 5s ease-in-out infinite;
+}
+
+.hero-logo-tilt {
+  animation: heroTilt 5s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.hero-logo-hover {
+  transition: transform 0.5s ease;
+  transform-origin: center center;
+}
+
+.hero-logo-stage:hover .hero-logo-hover {
+  transform: rotate(-7deg) scale(1.04);
+}
+
+.hero-logo-card {
+  animation: heroShadow 5s ease-in-out infinite;
+}
+
+.hero-spark {
+  position: absolute;
+  z-index: 2;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: sparkDrift 5.5s ease-in-out infinite;
+}
+
+.hero-spark-blue {
+  width: 11px;
+  height: 11px;
+  background: #19387f;
+  top: 4%;
+  inset-inline-end: 8%;
+}
+
+.hero-spark-gold {
+  width: 8px;
+  height: 8px;
+  background: #eaa716;
+  bottom: 10%;
+  inset-inline-start: 4%;
+  animation-delay: -2s;
+}
+
+.hero-spark-maroon {
+  width: 7px;
+  height: 7px;
+  background: #740a1f;
+  top: 46%;
+  inset-inline-start: 0;
+  animation-delay: -3.6s;
+}
+
+@keyframes heroBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-32px);
+  }
+}
+
+@keyframes heroTilt {
+  0%,
+  100% {
+    transform: rotate(-7deg) scale(1);
+  }
+  50% {
+    transform: rotate(7deg) scale(1.05);
+  }
+}
+
+@keyframes heroShadow {
+  0%,
+  100% {
+    box-shadow: 0 16px 32px -22px rgb(25 56 127 / 0.22);
+  }
+  50% {
+    box-shadow: 0 42px 48px -20px rgb(25 56 127 / 0.2);
+  }
+}
+
+@keyframes sparkDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(12px, -16px, 0);
+  }
+}
+
 .soft-float {
   animation: softFloat 8s ease-in-out infinite;
 }
@@ -806,8 +906,16 @@
   .joy-pulse,
   .step-live,
   .soft-wash,
-  .soft-float {
+  .soft-float,
+  .hero-logo-bob,
+  .hero-logo-tilt,
+  .hero-logo-card,
+  .hero-spark {
     animation: none !important;
+  }
+
+  .hero-logo-stage:hover .hero-logo-hover {
+    transform: none;
   }
 
   .tilt-card:hover {

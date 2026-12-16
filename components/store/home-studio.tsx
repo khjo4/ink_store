@@ -165,23 +165,34 @@ export function HomeStudio({
           </div>
 
           <div className="flex justify-center">
-            <div className="soft-float w-full max-w-sm rounded-[2rem] bg-white p-6 shadow-[0_24px_60px_-36px_rgba(25,56,127,0.35)]">
-              <div className="relative mx-auto aspect-square w-full max-w-[16rem] overflow-hidden rounded-[1.5rem] bg-[#eef3fb]">
-                <Image
-                  src="/ink-mark.png"
-                  alt="INK STORE"
-                  fill
-                  sizes="256px"
-                  className="object-contain p-6"
-                  priority
-                />
+            <div className="hero-logo-stage relative w-full max-w-sm">
+              <span className="hero-spark hero-spark-blue" aria-hidden />
+              <span className="hero-spark hero-spark-gold" aria-hidden />
+              <span className="hero-spark hero-spark-maroon" aria-hidden />
+              <div className="hero-logo-bob">
+                <div className="hero-logo-hover">
+                  <div className="hero-logo-tilt">
+                    <div className="hero-logo-card rounded-[2rem] bg-white p-6">
+                      <div className="relative mx-auto aspect-square w-full max-w-[16rem] overflow-hidden rounded-[1.5rem] bg-[#eef3fb]">
+                        <Image
+                          src="/ink-mark.png"
+                          alt="INK STORE"
+                          fill
+                          sizes="256px"
+                          className="object-contain p-6"
+                          priority
+                        />
+                      </div>
+                      <div className="mt-5 space-y-2 px-2">
+                        <div className="h-2 w-2/3 rounded-full bg-[#e7eefc]" />
+                        <div className="h-2 w-full rounded-full bg-[#f4efe6]" />
+                        <div className="h-2 w-1/2 rounded-full bg-[#f3e2b2]" />
+                      </div>
+                      <p className="font-display mt-4 text-center text-base font-semibold text-[#19387F]">دفاتر وتوزيعات، حسب طلبك</p>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="mt-5 space-y-2 px-2">
-                <div className="h-2 w-2/3 rounded-full bg-[#e7eefc]" />
-                <div className="h-2 w-full rounded-full bg-[#f4efe6]" />
-                <div className="h-2 w-1/2 rounded-full bg-[#f3e2b2]" />
-              </div>
-              <p className="font-display mt-4 text-center text-base font-semibold text-[#19387F]">دفاتر وتوزيعات، حسب طلبك</p>
             </div>
           </div>
         </div>
