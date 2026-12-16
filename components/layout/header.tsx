@@ -216,8 +216,8 @@ useEffect(() => {
         className={cn(
           'sticky top-0 z-50 w-full transition-all duration-300',
           isScrolled
-            ? 'border-b border-white/40 bg-white/80 py-2 shadow-[0_16px_40px_-24px_rgba(25,56,127,0.45)] backdrop-blur-xl'
-            : 'border-b border-white/30 bg-white/65 py-3 shadow-[0_10px_30px_-24px_rgba(116,10,31,0.35)] backdrop-blur-xl md:py-4'
+            ? 'border-b border-[#efe8dc] bg-[#faf7f2]/90 py-2 shadow-[0_10px_30px_-24px_rgba(25,56,127,0.18)] backdrop-blur-xl'
+            : 'border-b border-transparent bg-[#faf7f2]/80 py-3 backdrop-blur-md md:py-4'
         )}
       >
         <div className="container mx-auto px-3 sm:px-4">

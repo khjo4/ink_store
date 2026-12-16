@@ -165,12 +165,11 @@ export function ProductCard({ product, className, priority = false }: ProductCar
     <Link
       href={`/product/${productId}`}
       className={cn(
-        'tilt-card group block overflow-hidden rounded-[1.75rem] border border-white/40 bg-card shadow-[0_18px_40px_-28px_rgba(25,56,127,0.55)]',
+        'group block overflow-hidden rounded-3xl border border-[#efe8dc] bg-white shadow-[0_16px_36px_-30px_rgba(25,56,127,0.35)] transition duration-300 hover:-translate-y-1',
         className
       )}
     >
-      <div className="cmyk-bar h-1.5" />
-      <div className="relative aspect-4/5 overflow-hidden bg-[#dbe4ff]">
+      <div className="relative aspect-4/5 overflow-hidden bg-[#eef3fb]">
         <StoreImage
           src={product.images?.[0]}
           fallbackSrc={placeholderImage}
