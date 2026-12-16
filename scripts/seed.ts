@@ -152,6 +152,23 @@ async function seedAdmin(pool: Pool, email: string, password: string, name: stri
   console.log(`admin: created ${email.toLowerCase()}`)
 }
 
+const ORDER_COLUMNS = ['sort_order', 'position', 'display_order']
+
+async function updateCategoryOrder(
+  pool: Pool,
+  cols: ColumnInfo[],
+  slug: string,
+  position: number
+) {
+  const present = ORDER_COLUMNS.filter((name) => cols.some((column) => column.Field === name))
+  if (present.length === 0) return
+  const assignments = present.map((name) => `\`${name}\` = ?`).join(', ')
+  await raw(pool, `UPDATE categories SET ${assignments} WHERE slug = ?`, [
+    ...present.map(() => position),
+    slug,
+  ])
+}
+
 async function seedCategories(pool: Pool) {
   const cols = await columns(pool, 'categories')
   const idColumn = cols.find((column) => column.Field === 'id')
@@ -159,11 +176,13 @@ async function seedCategories(pool: Pool) {
   let inserted = 0
   let skipped = 0
 
-  for (const category of STARTER_CATEGORIES) {
+  for (const [index, category] of STARTER_CATEGORIES.entries()) {
+    const position = index + 1
     const existing = (await raw(pool, 'SELECT slug FROM categories WHERE slug = ?', [
       category.slug,
     ])) as RowDataPacket[]
     if (existing.length > 0) {
+      await updateCategoryOrder(pool, cols, category.slug, position)
       skipped += 1
       continue
     }
@@ -173,7 +192,13 @@ async function seedCategories(pool: Pool) {
       name_en: category.nameEn,
       slug: category.slug,
       image: category.image,
+      icon: category.icon,
+      description: category.description,
+      description_en: category.descriptionEn,
       product_count: 0,
+      sort_order: position,
+      position,
+      display_order: position,
     }
     if (idColumn && !idIsAuto) row.id = category.slug
     await insertAdaptive(pool, 'categories', row)

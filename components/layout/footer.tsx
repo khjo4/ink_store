@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Instagram, Facebook, MapPin } from 'lucide-react'
 import { Separator } from '@/components/ui/separator'
+import { STARTER_CATEGORIES } from '@/lib/catalog'
 
 export function Footer() {
   const pathname = usePathname()
@@ -65,7 +66,8 @@ export function Footer() {
               <span className="text-2xl font-bold text-gradient">{storeNameEn}</span>
             </Link>
             <p className="mb-5 max-w-md text-sm leading-relaxed text-muted-foreground">
-              إنك ستور لتوزيعات المناسبات والحفلات، وللدفاتر والكتب التي تُطبع حسب طلبك.
+              إنك ستور لتوزيعات الأعراس والمواليد والأعياد والتخرّج ورمضان،
+              وللدفاتر والكتب والدعوات التي تُطبع حسب طلبك.
               نجهّز تفاصيل فرحتك بألوان الطباعة وجودة تليق بالمناسبة.
             </p>
             <div className="flex gap-2">
@@ -130,6 +132,19 @@ export function Footer() {
           </div>
 
           <div>
+            <h3 className="mb-4 text-sm font-semibold tracking-wide">الأقسام</h3>
+            <ul className="mb-8 space-y-2.5">
+              {STARTER_CATEGORIES.map((category) => (
+                <li key={category.slug}>
+                  <Link
+                    href={`/shop?category=${category.slug}`}
+                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    {category.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
             <h3 className="mb-4 text-sm font-semibold tracking-wide">تواصلي معنا</h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-2 text-sm text-muted-foreground">

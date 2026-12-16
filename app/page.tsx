@@ -251,7 +251,7 @@ useEffect(() => {
             <div className="mb-8 flex items-end justify-between gap-4">
               <div>
                 <h2 className="section-title">تسوّقي حسب المناسبة</h2>
-                <p className="section-subtitle">توزيعات، دفاتر، وكتب مطبوعة</p>
+                <p className="section-subtitle">أعراس، مواليد، أعياد، دفاتر، ودعوات</p>
               </div>
               <Button variant="ghost" asChild className="hidden gap-1 sm:flex">
                 <Link href="/shop">
@@ -260,7 +260,7 @@ useEffect(() => {
               </Button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-6">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               {categories.map((category) => (
                 <Link
                   key={category.id}
@@ -272,7 +272,7 @@ useEffect(() => {
                     fallbackSrc="/placeholder.svg"
                     alt={category.name}
                     fill
-                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                    sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                     loading="lazy"
                   />

@@ -1,6 +1,7 @@
 import mysql from 'mysql2/promise';
 import { randomUUID } from 'crypto';
 import { defaultSettingsInput } from '@/lib/store-defaults';
+import { categorySortIndex } from '@/lib/catalog';
 
 let pool: mysql.Pool | null = null;
 
@@ -1125,15 +1126,21 @@ export async function ensureDefaultSettings() {
 
 export async function getAllCategories() {
   const rows = await query('SELECT * FROM categories ORDER BY id');
-  
-  return (rows as any[]).map(category => ({
-    id: category.id,
-    name: category.name,
-    nameEn: category.name_en,
-    slug: category.slug,
-    image: category.image,
-    productCount: Number(category.product_count),
-  }));
+
+  return (rows as any[])
+    .map(category => ({
+      id: category.id,
+      name: category.name,
+      nameEn: category.name_en,
+      slug: category.slug,
+      image: category.image,
+      productCount: Number(category.product_count),
+    }))
+    .sort(
+      (a, b) =>
+        categorySortIndex(a.slug) - categorySortIndex(b.slug) ||
+        String(a.id).localeCompare(String(b.id))
+    );
 }
 
 // ================================================
