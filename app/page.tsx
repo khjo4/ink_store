@@ -3,14 +3,50 @@
 import { useState, useEffect, useLayoutEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, Sparkles, Truck, Shield, DollarSign } from 'lucide-react'
+import { ArrowLeft, Sparkles, Truck, Shield, DollarSign, Palette, PenLine, FileCheck, Printer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { ProductCard } from '@/components/product-card'
 import { StoreImage } from '@/components/store-image'
+import { cn } from '@/lib/utils'
 import type { Product, Currency } from '@/lib/types'
 import type { Category } from '@/lib/types'
+
+const orderSteps = [
+  {
+    step: '1',
+    icon: Palette,
+    title: 'اختاري التصميم',
+    description: 'تصفّحي المتجر واختاري التوزيعات، أو الدفتر والكتاب الذي يناسب مناسبتك.',
+    badge: 'bg-primary text-primary-foreground',
+    iconWrap: 'bg-primary/10 text-primary',
+  },
+  {
+    step: '2',
+    icon: PenLine,
+    title: 'خصّصيه',
+    description: 'أرسلي الاسم، التاريخ، المناسبة، والألوان التي تحبينها لنجهّز التفاصيل على ذوقك.',
+    badge: 'bg-accent text-accent-foreground',
+    iconWrap: 'bg-accent/25 text-foreground',
+  },
+  {
+    step: '3',
+    icon: FileCheck,
+    title: 'نرسل لك نموذجاً',
+    description: 'قبل الطباعة يصلك نموذج للموافقة. راجعيه وعدّلي ما يلزم قبل أن نبدأ.',
+    badge: 'bg-maroon/15 text-maroon ring-1 ring-maroon/25',
+    iconWrap: 'bg-maroon/10 text-maroon',
+  },
+  {
+    step: '4',
+    icon: Printer,
+    title: 'نطبع ونوصّل',
+    description: 'بعد موافقتك نطبع الطلب بعناية ونوصّله إلى عنوانك.',
+    badge: 'bg-foreground text-background',
+    iconWrap: 'bg-primary/10 text-primary',
+  },
+]
 
 const features = [
   { icon: Sparkles, title: 'طباعة حسب الطلب', description: 'دفاتر وكتب بتصميمك' },
@@ -307,6 +343,51 @@ useEffect(() => {
                   ))}
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* How to order */}
+        <section className="page-section bg-card/50">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto mb-10 max-w-2xl text-center">
+              <h2 className="section-title">كيف بتطلبي؟</h2>
+              <p className="section-subtitle">
+                أربع خطوات من اختيار التصميم حتى يوصل طلبك.
+              </p>
+            </div>
+            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+              {orderSteps.map((step) => (
+                <li key={step.step} className="store-surface flex flex-col p-5 md:p-6">
+                  <div className="mb-4 flex items-center justify-between gap-3">
+                    <span
+                      className={cn(
+                        'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold',
+                        step.badge
+                      )}
+                    >
+                      {step.step}
+                    </span>
+                    <span
+                      className={cn(
+                        'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl',
+                        step.iconWrap
+                      )}
+                    >
+                      <step.icon className="h-5 w-5" aria-hidden />
+                    </span>
+                  </div>
+                  <h3 className="mb-2 text-base font-bold">{step.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-10 text-center">
+              <Button asChild size="lg" className="gap-2">
+                <Link href="/shop">
+                  ابدئي من المتجر <ArrowLeft className="h-5 w-5" />
+                </Link>
+              </Button>
             </div>
           </div>
         </section>
