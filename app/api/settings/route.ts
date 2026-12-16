@@ -1,14 +1,12 @@
 import { NextResponse } from 'next/server';
-import { getSettings, updateSettings } from '@/lib/db';
+import { ensureDefaultSettings, getSettings, updateSettings } from '@/lib/db';
 
 // GET - جلب الإعدادات
 export async function GET() {
   try {
-    const settings = await getSettings();
-    
+    const settings = await ensureDefaultSettings();
+
     if (!settings) {
-      // ❌ خطأ: ما منرجع قيم افتراضية ثابتة
-      // ✅ الحل: نرجع error أو ننشئ إعدادات جديدة في DB
       return NextResponse.json(
         { error: 'الإعدادات غير موجودة في قاعدة البيانات' },
         { status: 404 }

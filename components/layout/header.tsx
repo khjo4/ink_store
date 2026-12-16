@@ -92,7 +92,7 @@ useEffect(() => {
     let cancelled = false
 
     const loadCurrency = async () => {
-      const savedCurrency = localStorage.getItem('sedra_currency')
+      const savedCurrency = localStorage.getItem('ink_currency')
       const currentCurrency = (savedCurrency === 'SYP' ? 'SYP' : 'USD') as Currency
       const rate = await fetchExchangeRate()
       if (cancelled) return
@@ -157,7 +157,7 @@ useEffect(() => {
     // أغلق قائمة Radix أولاً حتى تستعيد الصفحة pointer-events قبل إعادة
     // تصيير جميع الأسعار المستمعة لحدث تغيير العملة.
     setCurrencyMenuOpen(false)
-    localStorage.setItem('sedra_currency', newCurrency)
+    localStorage.setItem('ink_currency', newCurrency)
     setCurrentCurrency(newCurrency)
     window.requestAnimationFrame(() => {
       window.dispatchEvent(
@@ -175,7 +175,7 @@ useEffect(() => {
   }
 
   const storeNameEn =
-    settings?.storeNameEn || settings?.store_name_en || 'SEDRA'
+    settings?.storeNameEn || settings?.store_name_en || 'INK STORE'
 
   // قبل الترطيب فقط، اعرض نسخة بسيطة. الإعدادات والأقسام تُعالَج بأمان
   // داخل الهيدر الكامل، فلا نُخفيه أثناء بطء الشبكة.
@@ -186,16 +186,16 @@ useEffect(() => {
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2.5">
               <Image
-                src="/image/logo.png"
-                alt="SEDRA"
-                width={40}
-                height={40}
-                sizes="40px"
-                className="h-10 w-10 rounded-full object-contain bg-primary/5 p-0.5"
+                src="/ink-mark.png"
+                alt="INK STORE"
+                width={48}
+                height={60}
+                sizes="48px"
+                className="h-10 w-auto object-contain"
                 loading="eager"
                 fetchPriority="high"
               />
-              <span className="text-2xl font-bold text-gradient">SEDRA</span>
+              <span className="text-2xl font-bold text-gradient">INK STORE</span>
             </Link>
           </div>
         </div>
@@ -217,7 +217,7 @@ useEffect(() => {
         className={cn(
           'sticky top-0 z-50 w-full transition-all duration-300',
           isScrolled
-            ? 'glass-strong shadow-[0_8px_30px_-18px_oklch(0.35_0.04_20/0.4)] py-2'
+            ? 'glass-strong shadow-[0_8px_30px_-18px_oklch(0.28_0.06_264/0.4)] py-2'
             : 'border-b border-border/40 bg-background py-2.5 md:border-b-0 md:bg-background/80 md:py-4 md:backdrop-blur-md'
         )}
       >
@@ -349,12 +349,12 @@ useEffect(() => {
               className="mx-1 flex min-w-0 max-w-[42%] items-center gap-1.5 sm:mx-0 sm:max-w-none sm:gap-2.5 lg:flex-none"
             >
               <Image
-                src="/image/logo.png"
+                src="/ink-mark.png"
                 alt={storeNameEn}
-                width={44}
-                height={44}
-                sizes="44px"
-                className="h-8 w-8 shrink-0 rounded-full object-contain bg-primary/5 p-0.5 ring-1 ring-border/50 sm:h-10 sm:w-10 md:h-11 md:w-11"
+                width={52}
+                height={64}
+                sizes="52px"
+                className="h-9 w-auto shrink-0 object-contain sm:h-11"
                 loading="eager"
                 fetchPriority="high"
               />
@@ -495,7 +495,7 @@ useEffect(() => {
               <form onSubmit={handleSearch} className="flex gap-2">
                 <Input
                   type="search"
-                  placeholder="ابحثي عن منتج..."
+                  placeholder="ابحثي عن توزيعات أو دفتر..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="flex-1"

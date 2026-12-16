@@ -40,12 +40,12 @@ export function canOptimizeImage(src: string): boolean {
   }
 }
 
-/** Beige/gold placeholder used when a product has no photo yet. */
+/** Paper placeholder used when a product has no photo yet. */
 export function productPlaceholder(
   name: string,
   width = 400,
   height = 500
 ): string {
-  const label = encodeURIComponent((name || 'SEDRA').trim().slice(0, 10) || 'SEDRA')
-  return `https://placehold.co/${width}x${height}/f5f0eb/d4a574?text=${label}`
+  const label = encodeURIComponent((name || 'INK').trim().slice(0, 12) || 'INK')
+  return `https://placehold.co/${width}x${height}/F8F9FB/19387F?text=${label}`
 }

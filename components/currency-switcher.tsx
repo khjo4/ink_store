@@ -11,7 +11,7 @@ import {
 import { DollarSign } from "lucide-react"
 import type { Currency } from "@/lib/types"
 
-const CURRENCY_KEY = "sedra_currency"
+const CURRENCY_KEY = "ink_currency"
 
 export function CurrencySwitcher() {
   const [currency, setCurrency] = useState<Currency>("USD")

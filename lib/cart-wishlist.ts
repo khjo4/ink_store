@@ -1,7 +1,8 @@
+import { CART_KEY, WISHLIST_KEY } from '@/lib/brand'
+
 /** أدوات السلة والمفضلة — مصدر الحقيقة للمتصفح هو localStorage */
 
-export const CART_KEY = 'sedra_cart'
-export const WISHLIST_KEY = 'sedra_wishlist'
+export { CART_KEY, WISHLIST_KEY }
 export const CART_SESSION_KEY = 'cart_session_id'
 
 function safeParse<T>(raw: string | null, fallback: T): T {

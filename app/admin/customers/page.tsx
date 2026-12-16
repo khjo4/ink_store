@@ -25,7 +25,7 @@ import { orderBelongsToCustomer } from "@/lib/customer-match"
 import { toast } from "sonner"
 
 // دوال مساعدة محلية (بدلاً من store.ts)
-const CURRENCY_KEY = 'sedra_currency'
+const CURRENCY_KEY = 'ink_currency'
 
 const getCurrencyLocal = (): Currency => {
   if (typeof window === 'undefined') return 'USD'

@@ -16,35 +16,35 @@ import type { Category } from '@/lib/types'
 const testimonials = [
   {
     id: 1,
-    name: 'jody',
+    name: 'لينا',
     location: 'دمشق',
     rating: 5,
-    text: 'جودة ممتازة وتوصيل سريع! أنصح الجميع بالتعامل مع سيدرا',
+    text: 'توزيعات العرس وصلت مرتبة والطباعة واضحة. ضيوفي سألوا من أين طلبتها.',
     avatar: '/image/art/art1.jpg',
   },
   {
     id: 2,
-    name: 'ريم محمد',
+    name: 'سارة',
     location: 'حلب',
-    rating: 4,
-    text: 'سأكرر الطلب بالتأكيد',
+    rating: 5,
+    text: 'طلبت دفاتر بأسماء الفريق، والتصميم طلع أقرب مما تخيلت.',
     avatar: '/image/art/art2.jpg',
   },
   {
     id: 3,
-    name: 'نور الهدى',
+    name: 'هدى',
     location: 'اللاذقية',
     rating: 4,
-    text: 'خدمة عملاء متميزة ومنتجات عالية الجودة',
+    text: 'توزيعات عيد الميلاد وصلت في وقتها، والتغليف كان أنيقاً.',
     avatar: '/image/art/art3.jpg',
   },
 ]
 
 const features = [
+  { icon: Sparkles, title: 'طباعة حسب الطلب', description: 'دفاتر وكتب بتصميمك' },
   { icon: Truck, title: 'شحن سريع', description: 'توصيل لجميع المحافظات' },
-  { icon: Shield, title: 'دفع آمن', description: ' خيارات دفع تناسبك ' },
-  { icon: Sparkles, title: 'جودة عالية', description: 'منتجات رائعة' },
-  { icon: DollarSign, title: 'أسعار مناسبة', description: 'أفضل الأسعار في السوق' },
+  { icon: Shield, title: 'دفع يناسبك', description: 'عند الاستلام أو تحويل' },
+  { icon: DollarSign, title: 'لكل مناسبة', description: 'أعراس، مواليد، وأعياد' },
 ]
 
 // ================================================
@@ -136,11 +136,11 @@ useEffect(() => {
     fetchProducts()
     
     // ✅ تحديث العملة من localStorage
-    const savedCurrency = localStorage.getItem('sedra_currency')
+    const savedCurrency = localStorage.getItem('ink_currency')
     setCurrency((savedCurrency === 'SYP' ? 'SYP' : 'USD') as Currency)
 
     const handleCurrencyChange = () => {
-      const newCurrency = localStorage.getItem('sedra_currency')
+      const newCurrency = localStorage.getItem('ink_currency')
       setCurrency((newCurrency === 'SYP' ? 'SYP' : 'USD') as Currency)
     }
     window.addEventListener('currencyChanged', handleCurrencyChange)
@@ -155,7 +155,14 @@ useEffect(() => {
     return () => clearInterval(timer)
   }, [])
 
-  if (loading || !settings) {
+  const heroTitle =
+    settings?.heroTitle || settings?.hero_title || 'توزيعات لمناسبتك، ودفاتر تُطبع لك'
+  const heroSubtitle =
+    settings?.heroSubtitle ||
+    settings?.hero_subtitle ||
+    'نجهّز توزيعات الحفلات والأعراس، ونطبع دفاتر وكتباً بتصميم يخصّ طلبك.'
+
+  if (loading) {
     return (
       <>
         <Header />
@@ -174,7 +181,7 @@ useEffect(() => {
       <main className="min-h-screen">
         {/* Hero Section */}
         <section className="relative flex min-h-[70vh] items-center overflow-hidden md:min-h-[78vh]">
-          <div className="absolute inset-0 bg-linear-to-bl from-pink-light/70 via-background to-beige/80 md:from-pink-light md:to-beige" />
+          <div className="absolute inset-0 bg-linear-to-bl from-mist/80 via-background to-paper/90 md:from-mist md:to-paper" />
           {/* Decorative orbs — desktop only (blur orbs cause banding on phones) */}
           <div className="pointer-events-none absolute inset-0 hidden opacity-40 md:block">
             <div className="absolute top-16 inset-e-10 h-72 w-72 animate-[loginOrbFloat_12s_ease-in-out_infinite] rounded-full bg-primary/15 blur-3xl" />
@@ -186,10 +193,10 @@ useEffect(() => {
               <div className="relative order-1 animate-slide-up lg:order-2">
                 <div className="relative mx-auto aspect-3/4 w-full max-w-56 sm:max-w-[16rem] md:max-w-[18rem]">
                   <div className="absolute inset-0 rotate-2 rounded-4xl bg-linear-to-br from-primary/15 to-accent/20" />
-                  <div className="absolute inset-0 overflow-hidden rounded-4xl border border-border/40 bg-card/50 shadow-[0_30px_80px_-40px_oklch(0.4_0.05_20/0.45)] backdrop-blur-sm">
+                  <div className="absolute inset-0 overflow-hidden rounded-4xl border border-border/40 bg-card/50 shadow-[0_30px_80px_-40px_oklch(0.3_0.06_264/0.45)] backdrop-blur-sm">
                     <Image
-                      src="/image/logo.png"
-                      alt="SEDRA"
+                      src="/ink-mark.png"
+                      alt="INK STORE"
                       fill
                       sizes="(max-width: 640px) 14rem, (max-width: 768px) 16rem, 18rem"
                       className="object-contain p-6 md:p-8"
@@ -202,10 +209,10 @@ useEffect(() => {
 
               <div className="order-2 animate-fade-in text-center lg:order-1 lg:text-start">
                 <h1 className="mb-5 text-balance text-4xl font-bold leading-[1.15] tracking-tight md:text-5xl lg:text-[3.25rem]">
-                  {settings.hero_title || settings.heroTitle}
+                  {heroTitle}
                 </h1>
                 <p className="mx-auto mb-9 max-w-xl text-pretty text-lg text-muted-foreground md:text-xl lg:mx-0">
-                  {settings.hero_subtitle || settings.heroSubtitle}
+                  {heroSubtitle}
                 </p>
                 <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4 lg:justify-start">
                   <Button asChild size="lg" className="gap-2">
@@ -244,8 +251,8 @@ useEffect(() => {
           <div className="container mx-auto px-4">
             <div className="mb-8 flex items-end justify-between gap-4">
               <div>
-                <h2 className="section-title">تسوقي حسب القسم</h2>
-                <p className="section-subtitle">اختاري من تشكيلتنا المتنوعة</p>
+                <h2 className="section-title">تسوّقي حسب المناسبة</h2>
+                <p className="section-subtitle">توزيعات، دفاتر، وكتب مطبوعة</p>
               </div>
               <Button variant="ghost" asChild className="hidden gap-1 sm:flex">
                 <Link href="/shop">
@@ -426,9 +433,9 @@ useEffect(() => {
               <div className="absolute -inset-s-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
               <div className="absolute -bottom-16 -inset-e-8 h-48 w-48 rounded-full bg-black/10 blur-2xl" />
               <div className="relative z-10 mx-auto max-w-2xl text-center">
-                <h2 className="mb-3 text-2xl font-bold md:text-3xl">ابدئي تسوقك مع سيدرا</h2>
+                <h2 className="mb-3 text-2xl font-bold md:text-3xl">جهّزي مناسبتك مع إنك ستور</h2>
                 <p className="mb-7 text-primary-foreground/85">
-                  احصلي على خصم 10% على طلبك الأول واطلعي على أحدث العروض والمنتجات
+                  اختاري توزيعات الحفلة، أو اطلبي دفتراً وكتاباً يُطبع باسم من تحبين.
                 </p>
                 <Button
                   asChild

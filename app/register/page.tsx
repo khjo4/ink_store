@@ -89,7 +89,7 @@ export default function RegisterPage() {
               <div className="space-y-1.5">
                 <h1 className="text-2xl font-bold tracking-tight">إنشاء حساب جديد</h1>
                 <p className="text-sm text-muted-foreground">
-                  أهلاً وسهلاً بك في متجر سيدرا
+                  أهلاً بك في إنك ستور. أنشئي حساباً لمتابعة طلبات التوزيعات والدفاتر.
                 </p>
               </div>
             </div>

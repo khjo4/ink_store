@@ -37,7 +37,7 @@ export function Footer() {
     )
   }
 
-  const storeNameEn = settings.storeNameEn || settings.store_name_en || 'SEDRA'
+  const storeNameEn = settings.storeNameEn || settings.store_name_en || 'INK STORE'
   const instagramUrl = settings.instagramUrl || settings.instagram_url
   const facebookUrl = settings.facebookUrl || settings.facebook_url
   const whatsappUrl =
@@ -54,19 +54,19 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Link href="/" className="mb-4 inline-flex items-center gap-2.5">
               <Image
-                src="/image/logo.png"
+                src="/ink-mark.png"
                 alt={storeNameEn}
-                width={44}
-                height={44}
-                sizes="44px"
-                className="h-11 w-11 rounded-full object-contain bg-primary/5 p-0.5 ring-1 ring-border/50"
+                width={52}
+                height={64}
+                sizes="52px"
+                className="h-12 w-auto object-contain"
                 loading="lazy"
               />
               <span className="text-2xl font-bold text-gradient">{storeNameEn}</span>
             </Link>
             <p className="mb-5 max-w-md text-sm leading-relaxed text-muted-foreground">
-              وجهتك الأولى للاكسسوارات النسائية الراقية. نقدم لك أحدث صيحات الموضة بجودة عالية
-              وأسعار مناسبة.
+              إنك ستور لتوزيعات المناسبات والحفلات، وللدفاتر والكتب التي تُطبع حسب طلبك.
+              نجهّز تفاصيل فرحتك بألوان الطباعة وجودة تليق بالمناسبة.
             </p>
             <div className="flex gap-2">
               {instagramUrl && (

@@ -36,6 +36,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatPrice, fetchExchangeRate } from '@/lib/utils'
+import { STARTER_CATEGORIES, categoryLabel } from '@/lib/catalog'
 import type { Product, Currency } from '@/lib/types'
 import { toast } from 'sonner'
 
@@ -60,7 +61,7 @@ export default function AdminProductsPage() {
   // تحميل العملة وسعر الصرف
   useEffect(() => {
     const loadCurrency = async () => {
-      const savedCurrency = localStorage.getItem('sedra_currency')
+      const savedCurrency = localStorage.getItem('ink_currency')
       const currentCurrency = (savedCurrency === 'SYP' ? 'SYP' : 'USD') as Currency
       setCurrency(currentCurrency)
       
@@ -156,20 +157,7 @@ export default function AdminProductsPage() {
     setFilteredProducts(result)
   }, [products, searchQuery, categoryFilter])
 
-  const getCategoryName = (slug: string) => {
-    const categoryMap: Record<string, string> = {
-      dresses: 'فساتين',
-      blouses: 'بلوزات',
-      skirts: 'تنانير',
-      pants: 'بناطيل',
-      abayas: 'عبايات',
-      accessories: 'اكسسوارات',
-      perfumes: 'عطورات',
-      makeup: 'مكياج',
-      'gift-sets': 'مجموعات الهدايا',
-    }
-    return categoryMap[slug] || slug
-  }
+  const getCategoryName = (slug: string) => categoryLabel(slug)
 
   if (loading) {
     return (
@@ -219,12 +207,12 @@ export default function AdminProductsPage() {
                 <SelectValue placeholder="كل الأقسام" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="accessories">اكسسوارات</SelectItem>
-                <SelectItem value="perfumes">عطورات</SelectItem>
-                <SelectItem value="makeup">مكياج</SelectItem>
-                <SelectItem value="cup">أكواب</SelectItem>
-                <SelectItem value="care">العناية والاهتمام</SelectItem>
-                <SelectItem value="gift-sets">مجموعات الهدايا</SelectItem>
+                <SelectItem value="all">كل الأقسام</SelectItem>
+                {STARTER_CATEGORIES.map((category) => (
+                  <SelectItem key={category.slug} value={category.slug}>
+                    {category.name}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>

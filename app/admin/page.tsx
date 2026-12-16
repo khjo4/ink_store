@@ -102,7 +102,7 @@ const fetchStats = async () => {
   // تحميل العملة وسعر الصرف
   useEffect(() => {
     const loadCurrency = async () => {
-      const savedCurrency = localStorage.getItem('sedra_currency')
+      const savedCurrency = localStorage.getItem('ink_currency')
       const currentCurrency = (savedCurrency === 'SYP' ? 'SYP' : 'USD') as Currency
       setCurrency(currentCurrency)
       
@@ -231,7 +231,7 @@ const fetchStats = async () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold">لوحة التحكم</h1>
-          <p className="text-muted-foreground">مرحباً بك في لوحة تحكم سيدرا</p>
+          <p className="text-muted-foreground">مرحباً بك في لوحة تحكم إنك ستور</p>
         </div>
         <Button variant="outline" onClick={handleLogout} className="gap-2">
           <LogOut className="h-4 w-4" />

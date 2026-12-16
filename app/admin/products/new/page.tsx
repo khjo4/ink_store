@@ -20,15 +20,12 @@ import {
 } from '@/components/ui/select'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { toast } from 'sonner'
+import { STARTER_CATEGORIES } from '@/lib/catalog'
 
-const categories = [
-  { value: 'accessories', label: 'اكسسوارات' },
-  { value: 'perfumes', label: 'عطورات' },
-  { value: 'makeup', label: 'مكياج' },
-  { value: 'cup', label: 'أكواب' },
-  { value: 'care', label: 'العناية والاهتمام' },
-  { value: 'gift-sets', label: 'مجموعات الهدايا' },
-]
+const categories = STARTER_CATEGORIES.map((category) => ({
+  value: category.slug,
+  label: category.name,
+}))
 
 export default function AdminNewProductPage() {
   const router = useRouter()

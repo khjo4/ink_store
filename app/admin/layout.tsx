@@ -102,8 +102,8 @@ export default function AdminLayout({
     )
   }
 
-  const storeName = settings?.storeNameEn || settings?.store_name_en || 'SEDRA'
-  const storeNameAr = settings?.storeName || settings?.store_name || 'سيدرا'
+  const storeName = settings?.storeNameEn || settings?.store_name_en || 'INK STORE'
+  const storeNameAr = settings?.storeName || settings?.store_name || 'إنك ستور'
 
   const Sidebar = ({ mobile = false }: { mobile?: boolean }) => (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
@@ -122,9 +122,9 @@ export default function AdminLayout({
           className="relative flex items-center gap-3"
         >
           <img
-            src="/image/logo.png"
+            src="/ink-mark.png"
             alt={storeName}
-            className="h-11 w-11 rounded-2xl object-contain bg-background/80 p-1 shadow-sm ring-1 ring-border/60"
+            className="h-12 w-auto object-contain"
           />
           <div className="min-w-0">
             <p className="truncate text-base font-bold tracking-wide text-gradient">{storeName}</p>
@@ -204,9 +204,9 @@ export default function AdminLayout({
   )
 
   return (
-    <div className="min-h-screen bg-[color-mix(in_oklch,var(--beige)_55%,var(--background))]">
+    <div className="min-h-screen bg-[color-mix(in_oklch,var(--paper)_55%,var(--background))]">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 end-0 z-40 hidden w-[17.5rem] flex-col border-s border-sidebar-border bg-sidebar shadow-[-8px_0_30px_-18px_rgba(40,20,10,0.18)] lg:flex">
+      <aside className="fixed inset-y-0 end-0 z-40 hidden w-[17.5rem] flex-col border-s border-sidebar-border bg-sidebar shadow-[-8px_0_30px_-18px_rgba(18,28,56,0.2)] lg:flex">
         <Sidebar />
       </aside>
 
@@ -214,9 +214,9 @@ export default function AdminLayout({
       <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-border bg-card/90 px-4 backdrop-blur-md lg:hidden">
         <Link href="/admin" className="flex items-center gap-2.5">
           <img
-            src="/image/logo.png"
+            src="/ink-mark.png"
             alt={storeName}
-            className="h-8 w-8 rounded-xl object-contain bg-primary/5 p-0.5"
+            className="h-9 w-auto object-contain"
           />
           <span className="font-bold tracking-wide">{storeName}</span>
         </Link>

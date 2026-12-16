@@ -171,7 +171,7 @@ export default function CartPage() {
   // ================================================
   useEffect(() => {
     const loadCurrency = async () => {
-      const savedCurrency = localStorage.getItem('sedra_currency')
+      const savedCurrency = localStorage.getItem('ink_currency')
       const currentCurrency = (savedCurrency === 'SYP' ? 'SYP' : 'USD') as Currency
       setCurrency(currentCurrency)
       
@@ -334,7 +334,9 @@ export default function CartPage() {
               <ShoppingBag className="h-10 w-10 text-muted-foreground" />
             </div>
             <h1 className="text-2xl font-bold mb-2">سلة التسوق فارغة</h1>
-            <p className="text-muted-foreground mb-6">لم تضيفي أي منتجات بعد</p>
+            <p className="text-muted-foreground mb-6">
+              أضيفي توزيعات المناسبة، أو دفتراً يُطبع حسب طلبك.
+            </p>
             <Button asChild>
               <Link href="/shop">تسوقي الآن</Link>
             </Button>

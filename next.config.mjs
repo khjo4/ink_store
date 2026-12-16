@@ -70,6 +70,8 @@ const nextConfig = {
       '/favicon.png',
       '/favicon-32.png',
       '/apple-icon.png',
+      '/ink-logo.jpg',
+      '/ink-mark.png',
       '/icon.svg',
       '/placeholder.svg',
       '/placeholder-logo.svg',

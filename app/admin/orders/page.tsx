@@ -71,7 +71,7 @@ export default function AdminOrdersPage() {
   // تحميل العملة وسعر الصرف
   useEffect(() => {
     const loadCurrency = async () => {
-      const savedCurrency = localStorage.getItem('sedra_currency')
+      const savedCurrency = localStorage.getItem('ink_currency')
       const currentCurrency = (savedCurrency === 'SYP' ? 'SYP' : 'USD') as Currency
       setCurrency(currentCurrency)
       
@@ -101,6 +101,30 @@ export default function AdminOrdersPage() {
   }
 
   // جلب الطلبات من API
+  const downloadInvoice = async (order: Order) => {
+    try {
+      const blob = await pdf(
+        <OrderPDF
+          order={order}
+          currency={currency}
+          exchangeRate={exchangeRate}
+          getProductName={(productId) =>
+            products.find((product) => String(product.id) === String(productId))?.name || ''
+          }
+        />
+      ).toBlob()
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `INK-STORE-${order.id}.pdf`
+      link.click()
+      URL.revokeObjectURL(url)
+    } catch (error) {
+      console.error('Error creating invoice:', error)
+      toast.error('تعذر إنشاء فاتورة الطلب')
+    }
+  }
+
   const loadOrders = async () => {
     setLoading(true)
     try {
@@ -320,6 +344,16 @@ export default function AdminOrdersPage() {
                         </Select>
                       </TableCell>
                       <TableCell>
+                        <div className="flex items-center gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => downloadInvoice(order)}
+                          title="تنزيل الفاتورة"
+                        >
+                          <Download className="h-4 w-4" />
+                          <span className="sr-only">تنزيل الفاتورة</span>
+                        </Button>
                         <Dialog>
                           <DialogTrigger asChild>
                             <Button
@@ -460,6 +494,7 @@ export default function AdminOrdersPage() {
                             )}
                           </DialogContent>
                         </Dialog>
+                        </div>
                       </TableCell>
                     </TableRow>
                   ))

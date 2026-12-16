@@ -1,4 +1,4 @@
-import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer'
+import { Document, Image, Page, Text, View, StyleSheet } from '@react-pdf/renderer'
 import type { Order, Currency } from '@/lib/types'
 
 // ================================================
@@ -24,11 +24,19 @@ const styles = StyleSheet.create({
     borderBottom: 1,
     borderBottomColor: '#e5e7eb',
     paddingBottom: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  logo: {
+    width: 52,
+    height: 64,
+    objectFit: 'contain',
   },
   title: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: 'bold',
-    color: '#d4a574',
+    color: '#19387F',
     marginBottom: 5,
   },
   subtitle: {
@@ -95,7 +103,7 @@ const styles = StyleSheet.create({
   totalValue: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#d4a574',
+    color: '#19387F',
   },
   footer: {
     position: 'absolute',
@@ -124,16 +132,22 @@ interface OrderPDFProps {
 }
 
 export function OrderPDF({ order, currency, exchangeRate, getProductName }: OrderPDFProps) {
+  const logoSrc =
+    typeof window !== 'undefined' ? `${window.location.origin}/ink-mark.png` : '/ink-mark.png'
+
   return (
     <Document>
       <Page size="A4" style={styles.page}>
         {/* Header */}
         <View style={styles.header}>
-          <Text style={[styles.title, styles.rtl]}>سيدرا - SEDRA</Text>
-          <Text style={[styles.subtitle, styles.rtl]}>فاتورة الطلب رقم {order.id}</Text>
-          <Text style={[styles.subtitle, styles.rtl]}>
-            التاريخ: {new Date(order.createdAt).toLocaleDateString('ar-SY')}
-          </Text>
+          <Image src={logoSrc} style={styles.logo} />
+          <View>
+            <Text style={styles.title}>INK STORE</Text>
+            <Text style={[styles.subtitle, styles.rtl]}>إنك ستور — فاتورة الطلب رقم {order.id}</Text>
+            <Text style={[styles.subtitle, styles.rtl]}>
+              التاريخ: {new Date(order.createdAt).toLocaleDateString('ar-SY')}
+            </Text>
+          </View>
         </View>
 
         {/* Customer Info */}
@@ -239,7 +253,8 @@ export function OrderPDF({ order, currency, exchangeRate, getProductName }: Orde
 
         {/* Footer */}
         <View style={styles.footer}>
-          <Text style={styles.rtl}>شكراً لتسوقك من سيدرا</Text>
+          <Text style={styles.rtl}>شكراً لتسوقك من إنك ستور</Text>
+          <Text>INK STORE</Text>
           <Text style={styles.rtl}>للاستفسار: {order.customerPhone}</Text>
         </View>
       </Page>

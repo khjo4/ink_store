@@ -16,6 +16,7 @@ import { ProductCard } from '@/components/product-card'
 import { cn, formatPrice, fetchExchangeRate } from '@/lib/utils'
 import type { Product, Currency } from '@/lib/types'
 import { toast } from 'sonner'
+import { categoryLabel } from '@/lib/catalog'
 import {
   getCart,
   saveCart,
@@ -121,7 +122,7 @@ export default function ProductPage() {
   // ================================================
   useEffect(() => {
     const loadCurrency = async () => {
-      const savedCurrency = localStorage.getItem('sedra_currency')
+      const savedCurrency = localStorage.getItem('ink_currency')
       const currentCurrency = (savedCurrency === 'SYP' ? 'SYP' : 'USD') as Currency
       setCurrency(currentCurrency)
       
@@ -203,17 +204,7 @@ export default function ProductPage() {
     fetchRelatedProducts()
   }, [product])
 
-  const getCategoryName = (category: string) => {
-    const categoryMap: Record<string, string> = {
-      accessories: 'اكسسوارات',
-      perfumes: 'عطورات',
-      makeup: 'مكياج',
-      cup: 'أكواب',
-      care: 'العناية والاهتمام',
-      'gift-sets': 'مجموعات الهدايا',
-    }
-    return categoryMap[category] || category
-  }
+  const getCategoryName = (category: string) => categoryLabel(category)
 
   const handleAddToCart = () => {
     if (!product) return

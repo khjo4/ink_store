@@ -66,7 +66,7 @@ function ShopContent() {
   // ✅ تحميل العملة وسعر الصرف
   useEffect(() => {
     const loadCurrency = async () => {
-      const savedCurrency = localStorage.getItem('sedra_currency')
+      const savedCurrency = localStorage.getItem('ink_currency')
       const currentCurrency = (savedCurrency === 'SYP' ? 'SYP' : 'USD') as Currency
       setCurrency(currentCurrency)
       
@@ -144,7 +144,7 @@ useEffect(() => {
   // ✅ تحديث العملة عند تغييرها (بدون استخدام getCurrencyLocal)
   useEffect(() => {
     const handleCurrencyChange = () => {
-      const savedCurrency = localStorage.getItem('sedra_currency')
+      const savedCurrency = localStorage.getItem('ink_currency')
       setCurrency((savedCurrency === 'SYP' ? 'SYP' : 'USD') as Currency)
     }
     
@@ -358,15 +358,17 @@ useEffect(() => {
           <div className="mb-8">
             <h1 className="mb-2 text-3xl font-bold tracking-tight">المتجر</h1>
             <p className="text-muted-foreground">
+              توزيعات المناسبات والدفاتر المطبوعة حسب الطلب
+              {' · '}
               {filteredProducts.length} منتج
-              {searchQuery && ` - نتائج البحث عن "${searchQuery}"`}
+              {searchQuery && ` — نتائج البحث عن "${searchQuery}"`}
             </p>
           </div>
 
           <div className="flex gap-8">
             {/* Desktop Filters */}
             <aside className="hidden w-64 shrink-0 lg:block">
-              <div className="sticky top-24 rounded-2xl border border-border/50 bg-card p-6 shadow-[0_12px_40px_-28px_oklch(0.35_0.04_20/0.35)] md:bg-card/80 md:backdrop-blur-xl">
+              <div className="sticky top-24 rounded-2xl border border-border/50 bg-card p-6 shadow-[0_12px_40px_-28px_oklch(0.3_0.06_264/0.35)] md:bg-card/80 md:backdrop-blur-xl">
                 <h2 className="mb-4 flex items-center gap-2 font-semibold">
                   <SlidersHorizontal className="h-5 w-5 text-primary" />
                   الفلاتر
@@ -530,9 +532,9 @@ useEffect(() => {
                   <div className="w-16 h-16 rounded-full bg-muted mx-auto mb-4 flex items-center justify-center">
                     <Filter className="h-8 w-8 text-muted-foreground" />
                   </div>
-                  <h3 className="font-semibold mb-2">لا توجد منتجات</h3>
+                  <h3 className="font-semibold mb-2">لا توجد منتجات مطابقة</h3>
                   <p className="text-muted-foreground mb-4">
-                    جربي تغيير الفلاتر أو البحث عن شيء آخر
+                    جرّبي البحث عن توزيعات أو دفتر، أو امسحي الفلاتر لعرض التشكيلة.
                   </p>
                   <Button variant="outline" onClick={clearFilters}>
                     مسح الفلاتر

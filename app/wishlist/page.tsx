@@ -83,7 +83,9 @@ export default function WishlistPage() {
               <Heart className="h-9 w-9 text-primary/70" />
             </div>
             <h1 className="mb-2 text-2xl font-bold tracking-tight">قائمة الأمنيات فارغة</h1>
-            <p className="mb-6 text-muted-foreground">لم تضيفي أي منتجات بعد</p>
+            <p className="mb-6 text-muted-foreground">
+              احفظي ما يعجبك من التوزيعات والدفاتر هنا، ثم ارجعي إليه وقت الطلب.
+            </p>
             <Button asChild size="lg">
               <Link href="/shop">
                 <ShoppingBag className="ms-2 h-5 w-5" />

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Heart, ShoppingBag, Eye } from 'lucide-react'
 import { StoreImage } from '@/components/store-image'
 import { productPlaceholder } from '@/lib/image'
+import { categoryLabel } from '@/lib/catalog'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { cn, formatPrice, fetchExchangeRate } from '@/lib/utils'
@@ -43,7 +44,7 @@ export function ProductCard({ product, className, priority = false }: ProductCar
     let cancelled = false
 
     const loadCurrency = async () => {
-      const savedCurrency = localStorage.getItem('sedra_currency')
+      const savedCurrency = localStorage.getItem('ink_currency')
       const currentCurrency = (savedCurrency === 'SYP' ? 'SYP' : 'USD') as Currency
       const rate = await fetchExchangeRate()
       if (cancelled) return
@@ -236,12 +237,7 @@ export function ProductCard({ product, className, priority = false }: ProductCar
 
       <div className="p-3.5 md:p-4">
         <p className="mb-1 text-[11px] uppercase tracking-wide text-muted-foreground">
-          {product.category === 'accessories' && 'اكسسوارات'}
-          {product.category === 'perfumes' && 'عطورات'}
-          {product.category === 'makeup' && 'مكياج'}
-          {product.category === 'cup' && 'أكواب'}
-          {product.category === 'care' && 'العناية والاهتمام'}
-          {product.category === 'gift-sets' && 'مجموعات الهدايا'}
+          {categoryLabel(product.category)}
         </p>
         {product.stock === 0 && <p className="mt-1 text-xs text-destructive">نفذت الكمية</p>}
         {product.stock > 0 && product.stock < 5 && (

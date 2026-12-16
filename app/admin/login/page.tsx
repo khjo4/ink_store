@@ -1,8 +1,9 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { Eye, EyeOff, Lock, Mail, Shield, Loader2 } from 'lucide-react'
+import { Eye, EyeOff, Lock, Mail, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent } from '@/components/ui/card'
@@ -73,11 +74,16 @@ export default function AdminLoginPage() {
       >
         <CardContent className="space-y-6 p-6 sm:p-8">
           <div className="flex flex-col items-center gap-3 text-center animate-fade-in">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background">
-              <Shield className="h-6 w-6" />
-            </div>
+            <Image
+              src="/ink-mark.png"
+              alt="INK STORE"
+              width={64}
+              height={80}
+              className="h-16 w-auto object-contain"
+              priority
+            />
             <div className="space-y-1.5">
-              <h1 className="text-2xl font-bold tracking-tight">لوحة التحكم</h1>
+              <h1 className="text-2xl font-bold tracking-tight">لوحة تحكم إنك ستور</h1>
               <p className="text-sm text-muted-foreground">
                 تسجيل دخول المشرف لإدارة المتجر
               </p>
