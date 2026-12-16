@@ -153,6 +153,9 @@ async function seedAdmin(pool: Pool, email: string, password: string, name: stri
 }
 
 const ORDER_COLUMNS = ['sort_order', 'position', 'display_order']
+const NAME_COLUMNS = ['name', 'name_en', 'description', 'description_en'] as const
+
+const RENAMED_SLUGS = new Set(['kids-parties', 'custom-notebooks'])
 
 async function updateCategoryOrder(
   pool: Pool,
@@ -166,6 +169,26 @@ async function updateCategoryOrder(
   await raw(pool, `UPDATE categories SET ${assignments} WHERE slug = ?`, [
     ...present.map(() => position),
     slug,
+  ])
+}
+
+async function updateStarterName(
+  pool: Pool,
+  cols: ColumnInfo[],
+  category: (typeof STARTER_CATEGORIES)[number]
+) {
+  const values: Record<string, string> = {
+    name: category.name,
+    name_en: category.nameEn,
+    description: category.description,
+    description_en: category.descriptionEn,
+  }
+  const present = NAME_COLUMNS.filter((name) => cols.some((column) => column.Field === name))
+  if (present.length === 0) return
+  const assignments = present.map((name) => `\`${name}\` = ?`).join(', ')
+  await raw(pool, `UPDATE categories SET ${assignments} WHERE slug = ?`, [
+    ...present.map((name) => values[name]),
+    category.slug,
   ])
 }
 
@@ -183,6 +206,9 @@ async function seedCategories(pool: Pool) {
     ])) as RowDataPacket[]
     if (existing.length > 0) {
       await updateCategoryOrder(pool, cols, category.slug, position)
+      if (RENAMED_SLUGS.has(category.slug)) {
+        await updateStarterName(pool, cols, category)
+      }
       skipped += 1
       continue
     }

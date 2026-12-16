@@ -146,7 +146,7 @@ npm run seed       # إعدادات المتجر، مدير، وأقسام ال�
 
 - صف الإعدادات `settings.id = 1` باسم إنك ستور ونص الصفحة الرئيسية، إن لم يكن موجوداً. حفظ الإعدادات من لوحة الإدارة ينشئ هذا الصف أيضاً إذا كان مفقوداً.
 - مدير واحد. البريد وكلمة المرور من `ADMIN_EMAIL` و `ADMIN_PASSWORD`، أو من وسائط سطر الأوامر. كلمة المرور تُخزَّن بعد تشفيرها بـ bcrypt عبر `createAdmin` في `lib/db.ts`، وهو ما يتحقق منه `verifyAdmin`.
-- أقسام البداية، بهذا الترتيب: توزيعات أعراس وخطوبة، توزيعات مواليد واستقبال، توزيعات أعياد ميلاد وحفلات أطفال، توزيعات تخرّج، توزيعات رمضان والعيد، دفاتر مخصّصة، كتب ومذكّرات مطبوعة، وستيكرات وبطاقات ودعوات.
+- أقسام البداية، بهذا الترتيب: توزيعات أعراس وخطوبة، توزيعات مواليد واستقبال، توزيعات أعياد ميلاد وحفلات، توزيعات تخرّج، توزيعات رمضان والعيد، دفاتر مخصّصة ومهام، كتب ومذكّرات مطبوعة، وستيكرات وبطاقات ودعوات.
 
 ```bash
 npm run seed -- --email you@example.com --password 'choose-a-password'
@@ -307,7 +307,7 @@ Create a MySQL database using the name in `DB_NAME`, with the nine tables alread
 
 - Settings row `settings.id = 1`, with the INK STORE name and home-page copy, when that row is missing. Saving settings in the admin also inserts the row if it is absent.
 - One admin. The email and password come from `ADMIN_EMAIL` and `ADMIN_PASSWORD`, or from CLI arguments. The password is stored as a bcrypt hash through `createAdmin` in `lib/db.ts`, which is what `verifyAdmin` checks.
-- Starter categories, in this order: wedding and engagement favours, newborn and welcome favours, birthday and children-party favours, graduation favours, Ramadan and Eid favours, custom notebooks, printed books and journals, and stickers, cards, and invitations.
+- Starter categories, in this order: wedding and engagement favours, newborn and welcome favours, birthday and party favours, graduation favours, Ramadan and Eid favours, custom notebooks and planners, printed books and journals, and stickers, cards, and invitations.
 
 ```bash
 npm run seed -- --email you@example.com --password 'choose-a-password'

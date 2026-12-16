@@ -79,7 +79,7 @@ const orderSteps = [
 
 const shelfPlaceholders = [
   { title: 'توزيعات أعراس', note: 'تُطبع بالاسم والتاريخ', icon: Gem },
-  { title: 'دفتر مخصّص', note: 'غلاف وداخل حسب طلبك', icon: NotebookPen },
+  { title: 'دفاتر ومهام', note: 'غلاف، اسم، وصفحات مهام', icon: NotebookPen },
   { title: 'دعوة وبطاقة', note: 'للخطوبة والعيد والميلاد', icon: Mail },
   { title: 'ستيكرات الحفلة', note: 'تفاصيل صغيرة بألوانك', icon: Sparkles },
 ]
@@ -181,7 +181,7 @@ export function HomeStudio({
                 <div className="h-2 w-full rounded-full bg-[#f4efe6]" />
                 <div className="h-2 w-1/2 rounded-full bg-[#f3e2b2]" />
               </div>
-              <p className="font-display mt-4 text-center text-base font-semibold text-[#19387F]">دفتر وتوزيعات، حسب طلبك</p>
+              <p className="font-display mt-4 text-center text-base font-semibold text-[#19387F]">دفاتر وتوزيعات، حسب طلبك</p>
             </div>
           </div>
         </div>
