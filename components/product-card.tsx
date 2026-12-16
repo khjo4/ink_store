@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Heart, ShoppingBag, Eye } from 'lucide-react'
 import { StoreImage } from '@/components/store-image'
@@ -32,12 +32,10 @@ export function ProductCard({ product, className, priority = false }: ProductCar
   const [currency, setCurrency] = useState<Currency>('USD')
   const [formattedPrice, setFormattedPrice] = useState('')
   const [formattedOriginalPrice, setFormattedOriginalPrice] = useState('')
-  const [isVisible, setIsVisible] = useState(false)
   const [heartAnimating, setHeartAnimating] = useState(false)
   const [cartAnimating, setCartAnimating] = useState(false)
   const [floatingHearts] = useState<number[]>([])
   const [flyingProduct, setFlyingProduct] = useState(false)
-  const cardRef = useRef<HTMLAnchorElement>(null)
   const productId = String(product.id)
 
   useEffect(() => {
@@ -87,20 +85,6 @@ export function ProductCard({ product, className, priority = false }: ProductCar
       window.removeEventListener('storage', syncWishlist)
     }
   }, [productId])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.1 }
-    )
-    if (cardRef.current) observer.observe(cardRef.current)
-    return () => observer.disconnect()
-  }, [])
 
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault()
@@ -179,15 +163,14 @@ export function ProductCard({ product, className, priority = false }: ProductCar
 
   return (
     <Link
-      ref={cardRef}
       href={`/product/${productId}`}
       className={cn(
-        'group block overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_14px_36px_-28px_rgba(17,17,17,0.55)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_40px_-24px_rgba(25,56,127,0.38)]',
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8',
+        'tilt-card group block overflow-hidden rounded-[1.75rem] border border-white/40 bg-card shadow-[0_18px_40px_-28px_rgba(25,56,127,0.55)]',
         className
       )}
     >
-      <div className="relative aspect-4/5 overflow-hidden bg-mist crop-marks">
+      <div className="cmyk-bar h-1.5" />
+      <div className="relative aspect-4/5 overflow-hidden bg-[#dbe4ff]">
         <StoreImage
           src={product.images?.[0]}
           fallbackSrc={placeholderImage}

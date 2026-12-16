@@ -1,8 +1,8 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowLeft,
   Baby,
@@ -26,10 +26,11 @@ import {
 import { Button } from '@/components/ui/button'
 import { ProductCard } from '@/components/product-card'
 import { StoreImage } from '@/components/store-image'
-import { Reveal, RevealGroup, RevealItem } from '@/components/store/reveal'
 import { cn } from '@/lib/utils'
 import { STARTER_CATEGORIES } from '@/lib/catalog'
 import type { Category, Product } from '@/lib/types'
+
+const occasions = ['أعراس', 'مواليد', 'تخرّج', 'أعياد ميلاد', 'رمضان']
 
 const categoryIcons: Record<string, LucideIcon> = {
   'wedding-engagement': Gem,
@@ -42,11 +43,15 @@ const categoryIcons: Record<string, LucideIcon> = {
   'stickers-cards-invitations': Mail,
 }
 
-const tileTints = [
-  'bg-primary/10 text-primary',
-  'bg-maroon/10 text-maroon',
-  'bg-accent/25 text-foreground',
-  'bg-foreground/5 text-foreground',
+const tileLooks = [
+  'bg-[#19387F] text-white sm:col-span-2 sm:row-span-2',
+  'bg-[#740A1F] text-white',
+  'bg-[#EAA716] text-[#111111]',
+  'bg-[#3d62c0] text-white',
+  'bg-[#f6d98a] text-[#111111] sm:col-span-2',
+  'bg-[#111111] text-white',
+  'bg-[#c45c6e] text-white',
+  'bg-[#dbe4ff] text-[#19387F] sm:col-span-2',
 ]
 
 const orderSteps = [
@@ -77,15 +82,39 @@ const orderSteps = [
 ]
 
 const features = [
-  { icon: Sparkles, title: 'طباعة حسب الطلب', description: 'دفاتر وكتب بتصميمك' },
-  { icon: Truck, title: 'شحن سريع', description: 'توصيل لجميع المحافظات' },
-  { icon: Shield, title: 'دفع يناسبك', description: 'عند الاستلام أو تحويل' },
-  { icon: DollarSign, title: 'لكل مناسبة', description: 'أعراس، مواليد، وأعياد' },
+  { icon: Sparkles, title: 'طباعة حسب الطلب', description: 'دفاتر وكتب بتصميمك', tone: 'bg-[#19387F] text-white' },
+  { icon: Truck, title: 'شحن سريع', description: 'توصيل لجميع المحافظات', tone: 'bg-[#740A1F] text-white' },
+  { icon: Shield, title: 'دفع يناسبك', description: 'عند الاستلام أو تحويل', tone: 'bg-[#111111] text-white' },
+  { icon: DollarSign, title: 'لكل مناسبة', description: 'أعراس، مواليد، وأعياد', tone: 'bg-white text-[#19387F]' },
+]
+
+const shelfPlaceholders = [
+  { title: 'توزيعات أعراس', note: 'تُطبع بالاسم والتاريخ', tone: 'bg-[#740A1F]', icon: Gem },
+  { title: 'دفتر مخصّص', note: 'غلاف وداخل حسب طلبك', tone: 'bg-[#19387F]', icon: NotebookPen },
+  { title: 'دعوة وبطاقة', note: 'للخطوبة والعيد والميلاد', tone: 'bg-[#EAA716]', icon: Mail },
+  { title: 'ستيكرات الحفلة', note: 'تفاصيل صغيرة بألوانك', tone: 'bg-[#111111]', icon: Sparkles },
 ]
 
 function isRealPhoto(src?: string) {
   if (!src) return false
   return !src.includes('placeholder')
+}
+
+function OccasionWord() {
+  const [index, setIndex] = useState(0)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % occasions.length)
+    }, 1700)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  return (
+    <span className="inline-block min-w-[7.5rem] text-[#EAA716]" key={occasions[index]}>
+      {occasions[index]}
+    </span>
+  )
 }
 
 export function HomeStudio({
@@ -103,7 +132,15 @@ export function HomeStudio({
   bestSellers: Product[]
   newArrivals: Product[]
 }) {
-  const reduce = useReducedMotion()
+  const [liveStep, setLiveStep] = useState(0)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setLiveStep((current) => (current + 1) % orderSteps.length)
+    }, 1600)
+    return () => window.clearInterval(timer)
+  }, [])
+
   const tiles =
     categories.length > 0
       ? categories
@@ -116,191 +153,194 @@ export function HomeStudio({
           productCount: 0,
         }))
 
-  return (
-    <main className="min-h-screen">
-      <section className="relative overflow-hidden">
-        <div className="paper-wash absolute inset-0" />
-        <div className="halftone absolute inset-0" />
-        <div className="pointer-events-none absolute -top-16 inset-e-[-4rem] h-64 w-64 rounded-full bg-primary/15 blur-3xl ink-float" />
-        <div className="pointer-events-none absolute bottom-0 inset-s-[-3rem] hidden h-72 w-72 rounded-full bg-accent/25 blur-3xl ink-float-slow md:block" />
-        <div className="pointer-events-none absolute top-24 inset-s-10 hidden h-24 w-24 rounded-full bg-maroon/15 blur-2xl md:block" />
+  const marquee = [...STARTER_CATEGORIES, ...STARTER_CATEGORIES]
 
-        <div className="container relative z-10 mx-auto grid items-center gap-8 px-4 py-10 md:gap-12 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <motion.div
-            className="order-2 text-center lg:order-1 lg:text-start"
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/80 px-3 py-1 text-xs font-semibold text-primary">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+  return (
+    <main className="min-h-screen bg-[#eef2ff]">
+      <section className="relative overflow-hidden bg-[#10245a]">
+        <div className="blob blob-blue" />
+        <div className="blob blob-gold" />
+        <div className="blob blob-maroon" />
+        <div className="blob blob-sky" />
+        <div className="container relative z-10 mx-auto grid items-center gap-10 px-4 py-12 md:py-20 lg:grid-cols-2 lg:gap-14">
+          <div className="rounded-[2rem] bg-white/80 p-6 shadow-[0_30px_80px_-36px_rgba(0,0,0,0.55)] backdrop-blur-xl md:p-10">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#19387F] px-3 py-1 text-xs font-bold text-white">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#EAA716]" />
               استوديو طباعة للمناسبات
             </p>
-            <h1 className="font-display mb-5 text-balance text-4xl font-bold leading-[1.25] text-foreground md:text-5xl lg:text-6xl">
+            <h1 className="font-display text-balance text-4xl font-bold leading-[1.25] text-[#111111] md:text-6xl">
               {heroTitle}
             </h1>
-            <p className="mx-auto mb-8 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground lg:mx-0">
-              {heroSubtitle}
+            <p className="font-display mt-4 text-2xl font-bold text-[#19387F] md:text-3xl">
+              لمناسبة <OccasionWord />
             </p>
-            <div className="flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-              <Button asChild size="lg" className="gap-2 rounded-full px-7">
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#333]">{heroSubtitle}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg" className="joy-pulse gap-2 rounded-full bg-[#19387F] px-7 hover:bg-[#10245a]">
                 <Link href="/shop">
                   تسوقي الآن <ArrowLeft className="h-5 w-5" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="rounded-full bg-card/70 px-7">
+              <Button asChild size="lg" variant="outline" className="rounded-full border-[#111] bg-white px-7">
                 <Link href="/shop?filter=new">المجموعة الجديدة</Link>
               </Button>
             </div>
-            <div className="mt-8 flex items-center justify-center gap-3 text-xs font-medium text-muted-foreground lg:justify-start">
-              <span className="h-3 w-3 rounded-full bg-maroon" />
-              <span className="h-3 w-3 rounded-full bg-foreground" />
-              <span className="h-3 w-3 rounded-full bg-accent" />
-              <span className="h-3 w-3 rounded-full bg-primary" />
-              <span>ألوان الطباعة: عنابي، حبر، ذهبي، أزرق</span>
+            <div className="mt-8 grid grid-cols-3 gap-3">
+              {[
+                ['8', 'أقسام فرحة'],
+                ['4', 'خطوات للطلب'],
+                ['100%', 'حسب طلبك'],
+              ].map(([value, label]) => (
+                <div key={label} className="rounded-2xl bg-[#111111] px-3 py-3 text-center text-white">
+                  <p className="font-display text-2xl font-bold text-[#EAA716]">{value}</p>
+                  <p className="text-xs text-white/75">{label}</p>
+                </div>
+              ))}
             </div>
-          </motion.div>
+          </div>
 
-          <div className="relative order-1 mx-auto h-64 w-full max-w-md lg:order-2 lg:h-[28rem]">
-            <div className={cn('absolute inset-e-2 top-2 w-40 rounded-2xl border border-border bg-card p-4 shadow-xl crop-marks md:top-6 md:w-44', !reduce && 'ink-float')}>
-              <div className="mb-3 h-2 w-16 rounded-full bg-primary/30" />
-              <div className="space-y-2">
-                <div className="h-1.5 w-full rounded-full bg-muted" />
-                <div className="h-1.5 w-5/6 rounded-full bg-muted" />
-                <div className="h-1.5 w-2/3 rounded-full bg-accent/70" />
+          <div className="relative mx-auto h-56 w-full max-w-lg lg:h-[32rem]">
+            <div className="card-drift absolute inset-e-2 top-2 w-48 rounded-[1.6rem] bg-[#EAA716] p-4 text-[#111111] shadow-2xl md:w-56">
+              <NotebookPen className="mb-3 h-8 w-8" />
+              <p className="font-display text-xl font-bold">دفتر باسمك</p>
+              <div className="mt-4 space-y-2">
+                <div className="h-2 rounded-full bg-[#111]/20" />
+                <div className="h-2 w-4/5 rounded-full bg-[#111]/20" />
+                <div className="h-2 w-2/3 rounded-full bg-[#19387F]" />
               </div>
-              <p className="mt-4 font-display text-sm font-bold">دفتر باسمك</p>
             </div>
-            <div className={cn('absolute inset-s-3 bottom-2 w-44 rounded-3xl border border-border bg-card p-3 shadow-2xl md:inset-s-4 md:bottom-4 md:w-52', !reduce && 'ink-float-slow')}>
-              <div className="relative aspect-square overflow-hidden rounded-2xl bg-mist">
-                <Image
-                  src="/ink-mark.png"
-                  alt="INK STORE"
-                  fill
-                  sizes="208px"
-                  className="object-contain p-4"
-                  priority
-                />
+            <div className="card-drift-late absolute inset-s-2 bottom-2 w-56 rounded-[1.8rem] bg-white p-3 shadow-2xl md:w-64">
+              <div className="relative aspect-square overflow-hidden rounded-[1.2rem] bg-[#19387F]">
+                <Image src="/ink-mark.png" alt="INK STORE" fill sizes="240px" className="object-contain p-4" priority />
               </div>
-              <p className="mt-3 text-center font-display text-sm font-bold">توزيعات تُطبع لفرحتك</p>
+              <p className="font-display mt-3 text-center text-lg font-bold text-[#111111]">توزيعات تُطبع لفرحتك</p>
             </div>
-            <span className="absolute end-8 bottom-16 h-4 w-4 rounded-full bg-accent" />
-            <span className="absolute start-10 top-16 h-3 w-3 rounded-full bg-maroon" />
-            <span className="absolute end-16 top-28 h-2.5 w-2.5 rounded-full bg-primary" />
+            <span className="card-drift absolute end-6 top-1/2 h-5 w-5 rounded-full bg-[#740A1F]" />
+            <span className="card-drift-late absolute start-8 top-8 h-4 w-4 rounded-full bg-white" />
           </div>
         </div>
       </section>
 
-      <section className="border-y border-border/70 bg-card">
-        <div className="container mx-auto grid grid-cols-2 gap-4 px-4 py-8 md:grid-cols-4 md:py-10">
+      <div className="overflow-hidden bg-[#19387F] py-4 text-white" dir="ltr">
+        <div className="marquee-track">
+          {marquee.map((category, index) => (
+            <span key={`${category.slug}-${index}`} className="mx-5 inline-flex items-center gap-3 font-display text-xl font-bold" dir="rtl">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#EAA716]" />
+              {category.name}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <section className="bg-[#EAA716] py-10 md:py-14">
+        <div className="container mx-auto grid gap-4 px-4 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
-            <div key={feature.title} className="flex items-start gap-3 rounded-2xl px-2 py-2">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                <feature.icon className="h-5 w-5" />
-              </span>
-              <div>
-                <h2 className="font-display text-sm font-bold md:text-base">{feature.title}</h2>
-                <p className="text-xs text-muted-foreground md:text-sm">{feature.description}</p>
-              </div>
-            </div>
+            <article key={feature.title} className={cn('tilt-card rounded-[1.6rem] p-5 shadow-lg', feature.tone)}>
+              <feature.icon className="mb-4 h-7 w-7" />
+              <h2 className="font-display text-xl font-bold">{feature.title}</h2>
+              <p className="mt-1 text-sm opacity-80">{feature.description}</p>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="page-section">
+      <section className="bg-[#111111] py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <Reveal className="mb-8 flex items-end justify-between gap-4">
+          <div className="mb-8 flex items-end justify-between gap-4 text-white">
             <div>
-              <h2 className="section-title">تسوّقي حسب المناسبة</h2>
-              <p className="section-subtitle">أعراس، مواليد، أعياد، دفاتر، ودعوات</p>
+              <h2 className="font-display text-3xl font-bold md:text-5xl">تسوّقي حسب المناسبة</h2>
+              <p className="mt-2 text-white/70">أعراس، مواليد، أعياد، دفاتر، ودعوات</p>
             </div>
-            <Button variant="ghost" asChild className="hidden gap-1 sm:flex">
+            <Button asChild variant="secondary" className="hidden rounded-full bg-[#EAA716] text-[#111] hover:bg-[#f3c85a] sm:inline-flex">
               <Link href="/shop">
                 عرض الكل <ArrowLeft className="h-4 w-4" />
               </Link>
             </Button>
-          </Reveal>
-          <RevealGroup className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             {tiles.map((category, index) => {
               const Icon = categoryIcons[category.slug] || Sparkles
               const photo = isRealPhoto(category.image)
               return (
-                <RevealItem key={category.id}>
-                  <Link
-                    href={`/shop?category=${category.slug}`}
-                    className="group relative block aspect-4/5 overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_16px_40px_-32px_rgba(17,17,17,0.55)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-28px_rgba(25,56,127,0.4)]"
-                  >
-                    {photo ? (
-                      <StoreImage
-                        src={category.image}
-                        alt=""
-                        fill
-                        sizes="(max-width: 768px) 50vw, 25vw"
-                        className="object-cover transition duration-700 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className={cn('absolute inset-0 paper-wash', tileTints[index % tileTints.length])} />
-                    )}
-                    <div className="absolute inset-0 bg-linear-to-t from-foreground/80 via-foreground/10 to-transparent" />
-                    <div className="absolute inset-x-0 top-0 h-1 cmyk-bar opacity-80" />
-                    <div className="absolute inset-s-4 top-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-card/90 text-primary shadow-sm">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                      <h3 className="font-display text-base font-bold leading-snug md:text-lg">{category.name}</h3>
-                      <p className="mt-1 text-xs text-white/80">{category.productCount} منتج</p>
-                    </div>
-                  </Link>
-                </RevealItem>
+                <Link
+                  key={category.id}
+                  href={`/shop?category=${category.slug}`}
+                  className={cn(
+                    'tilt-card relative flex min-h-44 flex-col justify-between overflow-hidden rounded-[1.7rem] p-5 shadow-xl',
+                    tileLooks[index % tileLooks.length]
+                  )}
+                >
+                  {photo && (
+                    <StoreImage
+                      src={category.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 50vw, 25vw"
+                      className="object-cover opacity-40"
+                    />
+                  )}
+                  <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 backdrop-blur">
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <span className="relative z-10">
+                    <span className={cn('font-display block font-bold leading-snug', index === 0 ? 'text-2xl md:text-4xl' : 'text-base md:text-xl')}>
+                      {category.name}
+                    </span>
+                    <span className="mt-1 block text-sm opacity-80">{category.productCount} منتج</span>
+                  </span>
+                </Link>
               )
             })}
-          </RevealGroup>
+          </div>
         </div>
       </section>
 
-      <ProductBand title="منتجات مميزة" subtitle="اختيارات مميزة لك" href="/shop" products={featuredProducts} />
+      <Shelf
+        title="منتجات مميزة"
+        subtitle="اختيارات مميزة لك"
+        href="/shop"
+        products={featuredProducts}
+        tone="bg-[#dbe4ff]"
+      />
 
-      <section className="page-section">
-        <div className="container mx-auto grid gap-12 px-4 lg:grid-cols-2 lg:gap-14">
-          <ProductColumn title="الأكثر مبيعاً" href="/shop?filter=bestseller" products={bestSellers} />
-          <ProductColumn title="وصل حديثاً" href="/shop?filter=new" products={newArrivals} />
+      <section className="bg-[#fff4d2] py-16 md:py-20">
+        <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-2">
+          <ShelfColumn title="الأكثر مبيعاً" href="/shop?filter=bestseller" products={bestSellers} />
+          <ShelfColumn title="وصل حديثاً" href="/shop?filter=new" products={newArrivals} />
         </div>
       </section>
 
-      <section className="page-section paper-wash">
-        <div className="container mx-auto px-4">
-          <Reveal className="mx-auto mb-10 max-w-2xl text-center">
-            <h2 className="section-title">كيف بتطلبي؟</h2>
-            <p className="section-subtitle">أربع خطوات من اختيار التصميم حتى يوصل طلبك.</p>
-          </Reveal>
-          <RevealGroup className="relative grid gap-4 md:grid-cols-4 md:gap-5">
-            <div className="pointer-events-none absolute inset-x-10 top-9 hidden h-px bg-linear-to-l from-primary via-accent to-maroon md:block" />
+      <section className="relative overflow-hidden bg-gradient-to-bl from-[#19387F] via-[#2a3f86] to-[#740A1F] py-16 text-white md:py-24">
+        <div className="blob blob-gold opacity-50" />
+        <div className="container relative z-10 mx-auto px-4">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <h2 className="font-display text-4xl font-bold md:text-5xl">كيف بتطلبي؟</h2>
+            <p className="mt-3 text-lg text-white/80">أربع خطوات من اختيار التصميم حتى يوصل طلبك.</p>
+          </div>
+          <ol className="grid gap-4 md:grid-cols-4">
             {orderSteps.map((step, index) => (
-              <RevealItem key={step.step}>
-                <article className="store-surface relative h-full bg-card p-5 md:p-6">
-                  <div className="mb-4 flex items-center justify-between">
-                    <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-primary-foreground shadow-sm">
-                      {step.step}
-                    </span>
-                    <span
-                      className={cn(
-                        'flex h-11 w-11 items-center justify-center rounded-2xl',
-                        index === 1 && 'bg-accent/30 text-foreground',
-                        index === 2 && 'bg-maroon/10 text-maroon',
-                        index !== 1 && index !== 2 && 'bg-primary/10 text-primary'
-                      )}
-                    >
-                      <step.icon className="h-5 w-5" />
-                    </span>
-                  </div>
-                  <h3 className="font-display mb-2 text-lg font-bold">{step.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{step.description}</p>
-                </article>
-              </RevealItem>
+              <li
+                key={step.step}
+                className={cn(
+                  'rounded-[1.6rem] border border-white/15 bg-white/10 p-5 backdrop-blur-md',
+                  liveStep === index && 'step-live bg-white text-[#111111]'
+                )}
+              >
+                <div className="mb-4 flex items-center justify-between">
+                  <span className={cn('flex h-11 w-11 items-center justify-center rounded-full font-display text-lg font-bold', liveStep === index ? 'bg-[#19387F] text-white' : 'bg-[#EAA716] text-[#111]')}>
+                    {step.step}
+                  </span>
+                  <step.icon className="h-6 w-6" />
+                </div>
+                <h3 className="font-display text-xl font-bold">{step.title}</h3>
+                <p className={cn('mt-2 text-sm leading-relaxed', liveStep === index ? 'text-[#333]' : 'text-white/80')}>
+                  {step.description}
+                </p>
+              </li>
             ))}
-          </RevealGroup>
+          </ol>
           <div className="mt-10 text-center">
-            <Button asChild size="lg" className="gap-2 rounded-full px-7">
+            <Button asChild size="lg" className="joy-pulse rounded-full bg-[#EAA716] px-8 text-[#111] hover:bg-[#f6d98a]">
               <Link href="/shop">
                 ابدئي من المتجر <ArrowLeft className="h-5 w-5" />
               </Link>
@@ -309,105 +349,108 @@ export function HomeStudio({
         </div>
       </section>
 
-      <section className="pb-16 md:pb-24">
+      <section className="bg-[#EAA716] py-16 md:py-20">
         <div className="container mx-auto px-4">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-[2rem] bg-[#111111] px-6 py-12 text-white md:px-12 md:py-16">
-              <div className="cmyk-bar absolute inset-x-0 top-0 h-1.5" />
-              <div className="halftone absolute inset-0 opacity-30" />
-              <div className="relative z-10 mx-auto max-w-2xl text-center">
-                <h2 className="font-display mb-3 text-3xl font-bold md:text-4xl">جهّزي مناسبتك مع إنك ستور</h2>
-                <p className="mb-8 text-white/75">
-                  اختاري توزيعات الحفلة، أو اطلبي دفتراً وكتاباً يُطبع باسم من تحبين.
-                </p>
-                <Button asChild size="lg" className="rounded-full bg-accent px-8 text-foreground hover:bg-accent/90">
-                  <Link href="/shop">تسوقي الآن</Link>
-                </Button>
-              </div>
-            </div>
-          </Reveal>
+          <div className="rounded-[2rem] bg-[#111111] px-6 py-12 text-center text-white md:px-12 md:py-16">
+            <h2 className="font-display text-3xl font-bold md:text-5xl">جهّزي مناسبتك مع إنك ستور</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-white/75">
+              اختاري توزيعات الحفلة، أو اطلبي دفتراً وكتاباً يُطبع باسم من تحبين.
+            </p>
+            <Button asChild size="lg" className="joy-pulse mt-8 rounded-full bg-[#19387F] px-8 hover:bg-[#10245a]">
+              <Link href="/shop">تسوقي الآن</Link>
+            </Button>
+          </div>
         </div>
       </section>
     </main>
   )
 }
 
-function ProductBand({
+function Shelf({
   title,
   subtitle,
   href,
   products,
+  tone,
 }: {
   title: string
   subtitle: string
   href: string
   products: Product[]
+  tone: string
 }) {
   return (
-    <section className="page-section bg-secondary/40">
+    <section className={cn('py-16 md:py-20', tone)}>
       <div className="container mx-auto px-4">
-        <Reveal className="mb-8 flex items-end justify-between gap-4">
+        <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <h2 className="section-title">{title}</h2>
-            <p className="section-subtitle">{subtitle}</p>
+            <h2 className="font-display text-3xl font-bold text-[#111] md:text-5xl">{title}</h2>
+            <p className="mt-2 text-[#333]">{subtitle}</p>
           </div>
-          <Button variant="ghost" asChild className="gap-1">
+          <Button asChild variant="outline" className="rounded-full border-[#111] bg-white">
             <Link href={href}>
               عرض الكل <ArrowLeft className="h-4 w-4" />
             </Link>
           </Button>
-        </Reveal>
+        </div>
         {products.length > 0 ? (
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
         ) : (
-          <EmptyShelf />
+          <PlaceholderShelf />
         )}
       </div>
     </section>
   )
 }
 
-function ProductColumn({
-  title,
-  href,
-  products,
-}: {
-  title: string
-  href: string
-  products: Product[]
-}) {
+function ShelfColumn({ title, href, products }: { title: string; href: string; products: Product[] }) {
   return (
     <div>
       <div className="mb-6 flex items-center justify-between">
-        <h2 className="font-display text-2xl font-bold">{title}</h2>
-        <Button variant="ghost" size="sm" asChild className="gap-1">
+        <h2 className="font-display text-3xl font-bold text-[#111]">{title}</h2>
+        <Button asChild variant="ghost" className="rounded-full">
           <Link href={href}>
             المزيد <ArrowLeft className="h-4 w-4" />
           </Link>
         </Button>
       </div>
       {products.length > 0 ? (
-        <div className="grid grid-cols-2 gap-3 md:gap-4">
+        <div className="grid grid-cols-2 gap-3">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       ) : (
-        <EmptyShelf />
+        <PlaceholderShelf compact />
       )}
     </div>
   )
 }
 
-function EmptyShelf() {
+function PlaceholderShelf({ compact = false }: { compact?: boolean }) {
+  const cards = compact ? shelfPlaceholders.slice(0, 2) : shelfPlaceholders
   return (
-    <div className="rounded-3xl border border-dashed border-primary/25 bg-card/70 px-6 py-10 text-center">
-      <p className="font-display text-lg font-bold">التشكيلة تُجهَّز على المطبعة</p>
-      <p className="mt-2 text-sm text-muted-foreground">تصفّحي الأقسام، والقطع الجديدة تظهر هنا فور إضافتها.</p>
+    <div className={cn('grid gap-3', compact ? 'grid-cols-2' : 'grid-cols-2 md:grid-cols-4')}>
+      {cards.map((card) => (
+        <Link
+          key={card.title}
+          href="/shop"
+          className="tilt-card overflow-hidden rounded-[1.6rem] bg-white shadow-xl"
+        >
+          <div className={cn('flex h-36 items-center justify-center text-white md:h-44', card.tone)}>
+            <card.icon className="h-10 w-10" />
+          </div>
+          <div className="p-4">
+            <p className="text-xs font-bold text-[#19387F]">قريباً على الرف</p>
+            <h3 className="font-display mt-1 text-lg font-bold text-[#111]">{card.title}</h3>
+            <p className="mt-1 text-sm text-[#555]">{card.note}</p>
+          </div>
+        </Link>
+      ))}
     </div>
   )
 }

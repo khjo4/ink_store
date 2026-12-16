@@ -602,6 +602,134 @@
   }
 }
 
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(28px);
+  animation: blobMove 14s ease-in-out infinite;
+}
+
+.blob-blue {
+  width: 28rem;
+  height: 28rem;
+  background: #19387f;
+  opacity: 0.72;
+  top: -8rem;
+  inset-inline-end: -6rem;
+}
+
+.blob-gold {
+  width: 22rem;
+  height: 22rem;
+  background: #eaa716;
+  opacity: 0.85;
+  bottom: -6rem;
+  inset-inline-start: 8%;
+  animation-delay: -4s;
+}
+
+.blob-maroon {
+  width: 18rem;
+  height: 18rem;
+  background: #740a1f;
+  opacity: 0.7;
+  top: 28%;
+  inset-inline-start: -4rem;
+  animation-delay: -8s;
+}
+
+.blob-sky {
+  width: 16rem;
+  height: 16rem;
+  background: #8eabff;
+  opacity: 0.9;
+  top: 10%;
+  inset-inline-start: 30%;
+  animation-delay: -2s;
+}
+
+@keyframes blobMove {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -36px, 0) scale(1.12);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.card-drift {
+  animation: cardDrift 6.5s ease-in-out infinite;
+}
+
+.card-drift-late {
+  animation: cardDrift 8s ease-in-out infinite;
+  animation-delay: -2.5s;
+}
+
+@keyframes cardDrift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-7deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(5deg);
+  }
+}
+
+.joy-pulse {
+  animation: joyPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes joyPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(234 167 22 / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgb(234 167 22 / 0.35);
+  }
+}
+
+.step-live {
+  animation: stepPop 1.6s ease-in-out infinite;
+}
+
+@keyframes stepPop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.tilt-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  transform-style: preserve-3d;
+}
+
+.tilt-card:hover {
+  transform: translateY(-10px) rotateX(7deg) rotateY(-8deg) scale(1.03);
+  box-shadow: 0 28px 50px -24px rgb(25 56 127 / 0.45);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -612,7 +740,17 @@
   .shimmer::after,
   .login-orb,
   .animate-fade-in,
-  .animate-slide-up {
+  .animate-slide-up,
+  .blob,
+  .marquee-track,
+  .card-drift,
+  .card-drift-late,
+  .joy-pulse,
+  .step-live {
     animation: none !important;
+  }
+
+  .tilt-card:hover {
+    transform: none;
   }
 }
