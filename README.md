@@ -1,6 +1,6 @@
-# سيدرا | SEDRA STORE
+# إنك ستور | INK STORE
 
-موقع متجر **سيدرا** الإلكتروني: واجهة تسوق عربية (من اليمين إلى اليسار) ولوحة إدارة، مبنيان بـ Next.js و TypeScript، والبيانات في MySQL.
+موقع متجر **إنك ستور** الإلكتروني: واجهة تسوق عربية (من اليمين إلى اليسار) ولوحة إدارة، مبنيان بـ Next.js و TypeScript، والبيانات في MySQL.
 
 ---
 
@@ -8,7 +8,7 @@
 
 ### ما هو المشروع
 
-سيدرا متجر إلكتروني لبيع المنتجات والإكسسوارات. الزائر يتصفح المنتجات ويضيفها إلى السلة ويكمل الطلب، والمدير يدير الكتالوج والطلبات من لوحة تحكم محمية. لغة الواجهة عربية (`lang="ar"` و `dir="rtl"`) بخط Cairo، وأسماء المنتجات والأوصاف لها حقل عربي وآخر إنجليزي.
+إنك ستور متجر إلكتروني لتوزيعات المناسبات والحفلات، وللدفاتر والكتب التي تُطبع حسب طلب الزبون. الزائر يتصفح المنتجات ويضيفها إلى السلة ويكمل الطلب، والمدير يدير الكتالوج والطلبات من لوحة تحكم محمية. لغة الواجهة عربية (`lang="ar"` و `dir="rtl"`) بخط Cairo، وأسماء المنتجات والأوصاف لها حقل عربي وآخر إنجليزي.
 
 ### المزايا
 
@@ -112,7 +112,11 @@ cp .env.example .env
 | `DB_HOST` | عنوان خادم MySQL |
 | `DB_USER` | اسم مستخدم قاعدة البيانات |
 | `DB_PASSWORD` | كلمة مرور مستخدم قاعدة البيانات |
-| `DB_NAME` | اسم قاعدة البيانات. إن تُرك فارغاً يستخدم الكود `sedra_store` |
+| `DB_NAME` | اسم قاعدة البيانات. إن تُرك فارغاً يستخدم الكود `ink_store` |
+| `ADMIN_EMAIL` | بريد المدير الذي ينشئه `npm run seed` |
+| `ADMIN_PASSWORD` | كلمة مرور ذلك المدير. لا تكتبيها في ملف يُرفع إلى Git |
+| `ADMIN_NAME` | اسم المدير في البذرة. إن تُرك فارغاً يُستخدم «مدير إنك ستور» |
+| `NEXT_PUBLIC_SITE_URL` | عنوان الموقع المطلق لمعاينات المشاركة. الافتراضي `http://localhost:3002` |
 | `JWT_SECRET` | سر توقيع جلسات العميل والمدير. إلزامي في الإنتاج؛ استخدم سلسلة عشوائية طويلة |
 | `UPLOADTHING_TOKEN` | رمز UploadThing لرفع صور المنتجات |
 | `UPLOADTHING_SECRET` | سر UploadThing |
@@ -128,15 +132,29 @@ cp .env.example .env
 **التشغيل**
 
 ```bash
-npm run dev      # التطوير على http://localhost:3000
-npm run build    # بناء الإنتاج
-npm start        # تشغيل البناء
-npm run lint     # eslint .
+npm run dev        # التطوير على http://localhost:3002
+npm run build      # بناء الإنتاج
+npm start          # تشغيل البناء
+npm run lint       # eslint .
+npm run typecheck  # tsc --noEmit
+npm run seed       # إعدادات المتجر، مدير، وأقسام البداية
 ```
 
 **قاعدة البيانات**
 
-أنشئ قاعدة MySQL بالاسم الذي وضعته في `DB_NAME`. المستودع لا يتضمّن ملف مخطط SQL أو سكربت تهجير، لذلك يجب أن تكون الجداول التسعة جاهزة مسبقاً، مع صف إعدادات واحد (`settings.id = 1`) وحساب مدير واحد على الأقل في جدول `admins`. كلمات مرور العملاء والمديرين مخزّنة كناتج bcrypt. دالة `createAdmin` في `lib/db.ts` تنشئ مديراً، لكنها غير مربوطة بمسار API أو سكربت تشغيل.
+أنشئ قاعدة MySQL بالاسم الذي وضعته في `DB_NAME` والجداول التسعة جاهزة. `npm run seed` يملأ ما يحتاجه المتجر للتشغيل عندما تكون الجداول فارغة، ويمكن تشغيله أكثر من مرة دون تكرار الصفوف أو تغيير كلمة مرور مدير موجود:
+
+- صف الإعدادات `settings.id = 1` باسم إنك ستور ونص الصفحة الرئيسية، إن لم يكن موجوداً. حفظ الإعدادات من لوحة الإدارة ينشئ هذا الصف أيضاً إذا كان مفقوداً.
+- مدير واحد. البريد وكلمة المرور من `ADMIN_EMAIL` و `ADMIN_PASSWORD`، أو من وسائط سطر الأوامر. كلمة المرور تُخزَّن بعد تشفيرها بـ bcrypt عبر `createAdmin` في `lib/db.ts`، وهو ما يتحقق منه `verifyAdmin`.
+- أقسام البداية، بهذا الترتيب: توزيعات أعراس وخطوبة، توزيعات مواليد واستقبال، توزيعات أعياد ميلاد وحفلات، توزيعات تخرّج، توزيعات رمضان والعيد، دفاتر مخصّصة ومهام، كتب ومذكّرات مطبوعة، وستيكرات وبطاقات ودعوات.
+
+```bash
+npm run seed -- --email you@example.com --password 'choose-a-password'
+# أو، بعد تعبئة ADMIN_EMAIL و ADMIN_PASSWORD في .env:
+npm run seed
+```
+
+لا تضعي كلمة مرور حقيقية في المستودع. كلمات مرور العملاء والمديرين مخزّنة كناتج bcrypt.
 
 ### النشر
 
@@ -151,7 +169,7 @@ npm run lint     # eslint .
 
 ### What this project is
 
-SEDRA STORE is the online shop for SEDRA: an Arabic, right-to-left storefront plus a protected admin area. Visitors browse products, keep a cart, and place orders. Staff manage the catalog and orders from `/admin`. Product names and descriptions are stored in Arabic and English. The UI language is Arabic (`lang="ar"`, `dir="rtl"`) with the Cairo font.
+INK STORE is an Arabic, right-to-left shop for party and event favours, and for notebooks and books printed to each order. Visitors browse products, keep a cart, and place orders. Staff manage the catalog and orders from `/admin`. Product names and descriptions are stored in Arabic and English. The UI language is Arabic (`lang="ar"`, `dir="rtl"`) with the Cairo font.
 
 ### Features
 
@@ -255,7 +273,11 @@ Names from `.env.example`:
 | `DB_HOST` | MySQL server host |
 | `DB_USER` | Database user |
 | `DB_PASSWORD` | Database password |
-| `DB_NAME` | Database name. If unset, the code uses `sedra_store` |
+| `DB_NAME` | Database name. If unset, the code uses `ink_store` |
+| `ADMIN_EMAIL` | Email of the admin created by `npm run seed` |
+| `ADMIN_PASSWORD` | Password for that admin. Do not commit a real value |
+| `ADMIN_NAME` | Admin display name for the seed. Defaults to مدير إنك ستور |
+| `NEXT_PUBLIC_SITE_URL` | Absolute site URL for social preview images. Defaults to `http://localhost:3002` |
 | `JWT_SECRET` | Secret used to sign customer and admin session tokens. Required in production; use a long random string |
 | `UPLOADTHING_TOKEN` | UploadThing token for product image uploads |
 | `UPLOADTHING_SECRET` | UploadThing secret |
@@ -271,15 +293,29 @@ The code also reads these optional variables, which are not listed in `.env.exam
 **Commands**
 
 ```bash
-npm run dev      # development server at http://localhost:3000
-npm run build    # production build
-npm start        # serve the production build
-npm run lint     # eslint .
+npm run dev        # development server at http://localhost:3002
+npm run build      # production build
+npm start          # serve the production build
+npm run lint       # eslint .
+npm run typecheck  # tsc --noEmit
+npm run seed       # settings row, admin, and starter categories
 ```
 
 **Database**
 
-Create a MySQL database using the name in `DB_NAME`. This repository does not include a SQL schema or a migration script, so the nine tables need to exist already, including one settings row (`settings.id = 1`) and at least one row in `admins`. Customer and admin passwords are stored as bcrypt hashes. `createAdmin` in `lib/db.ts` can insert an admin, but it is not wired to an API route or a runnable script.
+Create a MySQL database using the name in `DB_NAME`, with the nine tables already in place. `npm run seed` fills what an empty database needs to run, and it is safe to run again: existing rows are left as they are, including an admin password.
+
+- Settings row `settings.id = 1`, with the INK STORE name and home-page copy, when that row is missing. Saving settings in the admin also inserts the row if it is absent.
+- One admin. The email and password come from `ADMIN_EMAIL` and `ADMIN_PASSWORD`, or from CLI arguments. The password is stored as a bcrypt hash through `createAdmin` in `lib/db.ts`, which is what `verifyAdmin` checks.
+- Starter categories, in this order: wedding and engagement favours, newborn and welcome favours, birthday and party favours, graduation favours, Ramadan and Eid favours, custom notebooks and planners, printed books and journals, and stickers, cards, and invitations.
+
+```bash
+npm run seed -- --email you@example.com --password 'choose-a-password'
+# or, after ADMIN_EMAIL and ADMIN_PASSWORD are set in .env:
+npm run seed
+```
+
+Do not commit a real password. Customer and admin passwords are stored as bcrypt hashes.
 
 ### Deployment
 

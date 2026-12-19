@@ -183,7 +183,7 @@ function CheckoutContent() {
 
   useEffect(() => {
     const loadCurrency = async () => {
-      const savedCurrency = localStorage.getItem('sedra_currency')
+      const savedCurrency = localStorage.getItem('ink_currency')
       const currentCurrency = (savedCurrency === 'SYP' ? 'SYP' : 'USD') as Currency
       setCurrency(currentCurrency)
       
@@ -565,7 +565,10 @@ const selectedPaymentMethod = paymentMethods.find(m => m.id === selectedPayment)
         <Header />
         <main className="min-h-screen py-16">
           <div className="container mx-auto px-4 text-center">
-            <h1 className="text-2xl font-bold mb-4">السلة فارغة</h1>
+            <h1 className="text-2xl font-bold mb-2">السلة فارغة</h1>
+            <p className="text-muted-foreground mb-6">
+              ارجعي إلى المتجر لاختيار توزيعات أو دفتر حسب الطلب.
+            </p>
             <Button asChild>
               <Link href="/shop">تسوقي الآن</Link>
             </Button>
@@ -580,7 +583,7 @@ const selectedPaymentMethod = paymentMethods.find(m => m.id === selectedPayment)
     <>
       <Header />
 
-      <main className="min-h-screen py-8">
+      <main className="store-canvas min-h-screen py-8 md:py-12">
         <div className="container mx-auto px-4">
           <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
             <Link href="/cart" className="hover:text-primary">السلة</Link>
@@ -789,7 +792,7 @@ const selectedPaymentMethod = paymentMethods.find(m => m.id === selectedPayment)
 
             {/* تعليمات الدفع */}
             <div className="flex-1 text-right">
-              <p className="font-semibold text-blue-800 mb-2">SEDRA</p>
+              <p className="font-semibold text-primary mb-2">INK STORE</p>
               <p className="text-sm text-blue-700">
                 بعد إتمام الدفع عبر الكود، انتظر لتفعيل زر <strong>"إتمام الطلب"</strong>
               </p>

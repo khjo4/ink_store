@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Instagram, Facebook, MapPin } from 'lucide-react'
 import { Separator } from '@/components/ui/separator'
+import { STARTER_CATEGORIES } from '@/lib/catalog'
 
 export function Footer() {
   const pathname = usePathname()
@@ -37,7 +38,7 @@ export function Footer() {
     )
   }
 
-  const storeNameEn = settings.storeNameEn || settings.store_name_en || 'SEDRA'
+  const storeNameEn = settings.storeNameEn || settings.store_name_en || 'INK STORE'
   const instagramUrl = settings.instagramUrl || settings.instagram_url
   const facebookUrl = settings.facebookUrl || settings.facebook_url
   const whatsappUrl =
@@ -48,25 +49,27 @@ export function Footer() {
       : null)
 
   return (
-    <footer className="mt-10 border-t border-border/60 bg-card/70 backdrop-blur-sm">
+    <footer className="mt-0 border-t border-[#efe8dc] bg-[#faf7f2] text-[#111111]">
+      <div className="h-px bg-[#e7dfd2]" />
       <div className="container mx-auto px-4 py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <Link href="/" className="mb-4 inline-flex items-center gap-2.5">
               <Image
-                src="/image/logo.png"
+                src="/ink-mark.png"
                 alt={storeNameEn}
-                width={44}
-                height={44}
-                sizes="44px"
-                className="h-11 w-11 rounded-full object-contain bg-primary/5 p-0.5 ring-1 ring-border/50"
+                width={52}
+                height={64}
+                sizes="52px"
+                className="h-12 w-auto object-contain"
                 loading="lazy"
               />
-              <span className="text-2xl font-bold text-gradient">{storeNameEn}</span>
+              <span className="font-display text-2xl font-bold tracking-tight text-[#19387F]">{storeNameEn}</span>
             </Link>
-            <p className="mb-5 max-w-md text-sm leading-relaxed text-muted-foreground">
-              وجهتك الأولى للاكسسوارات النسائية الراقية. نقدم لك أحدث صيحات الموضة بجودة عالية
-              وأسعار مناسبة.
+            <p className="mb-5 max-w-md text-sm leading-relaxed text-[#5c564e]">
+              إنك ستور لتوزيعات الأعراس والمواليد والأعياد والتخرّج ورمضان،
+              وللدفاتر والكتب والدعوات التي تُطبع حسب طلبك.
+              نجهّز تفاصيل فرحتك بألوان الطباعة وجودة تليق بالمناسبة.
             </p>
             <div className="flex gap-2">
               {instagramUrl && (
@@ -74,7 +77,7 @@ export function Footer() {
                   href={instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#19387F] transition-colors hover:bg-[#19387F] hover:text-white"
                 >
                   <Instagram className="h-4 w-4" />
                   <span className="sr-only">Instagram</span>
@@ -85,7 +88,7 @@ export function Footer() {
                   href={facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#19387F] transition-colors hover:bg-[#19387F] hover:text-white"
                 >
                   <Facebook className="h-4 w-4" />
                   <span className="sr-only">Facebook</span>
@@ -96,7 +99,7 @@ export function Footer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#19387F] transition-colors hover:bg-[#19387F] hover:text-white"
                 >
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.99.53 3.93 1.54 5.66L2 22l4.56-1.19c1.64.92 3.5 1.41 5.4 1.41 5.46 0 9.91-4.45 9.91-9.91 0-5.46-4.45-9.91-9.91-9.91zm5.36 14.06c-.27.75-1.56 1.38-2.56 1.56-.68.12-1.56.22-2.56-.22-.86-.38-1.66-1.04-2.56-2.04-1.4-1.5-2.1-3.2-2.2-3.4-.1-.2-.5-.85-.5-1.62 0-.77.4-1.14.6-1.3.2-.16.4-.2.6-.2.2 0 .4.02.6.02.2 0 .4-.06.6.48.2.54.8 1.86.86 2 .06.14.1.3.02.46-.08.16-.14.26-.26.4-.12.14-.24.3-.36.4-.12.1-.24.22-.1.42.14.2.62 1.02 1.32 1.64.9.8 1.66 1.06 1.9 1.18.24.12.4.1.54-.06.14-.16.62-.72.78-.96.16-.24.32-.2.54-.12.22.08 1.38.65 1.62.77.24.12.4.18.46.28.06.1.06.58-.2 1.33z" />
@@ -108,7 +111,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-semibold tracking-wide">روابط سريعة</h3>
+            <h3 className="font-display mb-4 text-sm font-bold tracking-wide text-[#19387F]">روابط سريعة</h3>
             <ul className="space-y-2.5">
               {[
                 { href: '/', label: 'الرئيسية' },
@@ -120,7 +123,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                    className="text-sm text-[#5c564e] transition-colors hover:text-[#19387F]"
                   >
                     {link.label}
                   </Link>
@@ -130,10 +133,23 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-semibold tracking-wide">تواصلي معنا</h3>
+            <h3 className="font-display mb-4 text-sm font-bold tracking-wide text-[#19387F]">الأقسام</h3>
+            <ul className="mb-8 space-y-2.5">
+              {STARTER_CATEGORIES.map((category) => (
+                <li key={category.slug}>
+                  <Link
+                    href={`/shop?category=${category.slug}`}
+                    className="text-sm text-[#5c564e] transition-colors hover:text-[#19387F]"
+                  >
+                    {category.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h3 className="font-display mb-4 text-sm font-bold tracking-wide text-[#19387F]">تواصلي معنا</h3>
             <ul className="space-y-3">
-              <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary/70" />
+              <li className="flex items-start gap-2 text-sm text-[#5c564e]">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <span>إدلب، سوريا</span>
               </li>
             </ul>
@@ -142,7 +158,7 @@ export function Footer() {
 
         <Separator className="my-8 opacity-60" />
 
-        <div className="flex flex-col items-center justify-between gap-3 text-sm text-muted-foreground md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 text-sm text-[#8a8176] md:flex-row">
           <p>
             جميع الحقوق محفوظة {storeNameEn}
           </p>

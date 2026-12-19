@@ -1,10 +1,11 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Heart, ShoppingBag, Eye } from 'lucide-react'
 import { StoreImage } from '@/components/store-image'
 import { productPlaceholder } from '@/lib/image'
+import { categoryLabel } from '@/lib/catalog'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { cn, formatPrice, fetchExchangeRate } from '@/lib/utils'
@@ -31,19 +32,17 @@ export function ProductCard({ product, className, priority = false }: ProductCar
   const [currency, setCurrency] = useState<Currency>('USD')
   const [formattedPrice, setFormattedPrice] = useState('')
   const [formattedOriginalPrice, setFormattedOriginalPrice] = useState('')
-  const [isVisible, setIsVisible] = useState(false)
   const [heartAnimating, setHeartAnimating] = useState(false)
   const [cartAnimating, setCartAnimating] = useState(false)
   const [floatingHearts] = useState<number[]>([])
   const [flyingProduct, setFlyingProduct] = useState(false)
-  const cardRef = useRef<HTMLAnchorElement>(null)
   const productId = String(product.id)
 
   useEffect(() => {
     let cancelled = false
 
     const loadCurrency = async () => {
-      const savedCurrency = localStorage.getItem('sedra_currency')
+      const savedCurrency = localStorage.getItem('ink_currency')
       const currentCurrency = (savedCurrency === 'SYP' ? 'SYP' : 'USD') as Currency
       const rate = await fetchExchangeRate()
       if (cancelled) return
@@ -86,20 +85,6 @@ export function ProductCard({ product, className, priority = false }: ProductCar
       window.removeEventListener('storage', syncWishlist)
     }
   }, [productId])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.1 }
-    )
-    if (cardRef.current) observer.observe(cardRef.current)
-    return () => observer.disconnect()
-  }, [])
 
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault()
@@ -178,16 +163,13 @@ export function ProductCard({ product, className, priority = false }: ProductCar
 
   return (
     <Link
-      ref={cardRef}
       href={`/product/${productId}`}
       className={cn(
-        'group block overflow-hidden rounded-2xl border border-border/50 bg-card/90 shadow-[0_1px_0_oklch(0_0_0/0.03)] transition-all duration-300 hover:border-primary/25 hover:shadow-[0_18px_40px_-28px_oklch(0.35_0.04_20/0.4)]',
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8',
-        'transition-all duration-500 ease-out',
+        'group block overflow-hidden rounded-3xl border border-[#efe8dc] bg-white shadow-[0_16px_36px_-30px_rgba(25,56,127,0.35)] transition duration-300 hover:-translate-y-1',
         className
       )}
     >
-      <div className="relative aspect-4/5 overflow-hidden bg-secondary/40">
+      <div className="relative aspect-4/5 overflow-hidden bg-[#eef3fb]">
         <StoreImage
           src={product.images?.[0]}
           fallbackSrc={placeholderImage}
@@ -236,18 +218,13 @@ export function ProductCard({ product, className, priority = false }: ProductCar
 
       <div className="p-3.5 md:p-4">
         <p className="mb-1 text-[11px] uppercase tracking-wide text-muted-foreground">
-          {product.category === 'accessories' && 'اكسسوارات'}
-          {product.category === 'perfumes' && 'عطورات'}
-          {product.category === 'makeup' && 'مكياج'}
-          {product.category === 'cup' && 'أكواب'}
-          {product.category === 'care' && 'العناية والاهتمام'}
-          {product.category === 'gift-sets' && 'مجموعات الهدايا'}
+          {categoryLabel(product.category)}
         </p>
         {product.stock === 0 && <p className="mt-1 text-xs text-destructive">نفذت الكمية</p>}
         {product.stock > 0 && product.stock < 5 && (
           <p className="mt-1 text-xs text-orange-600">متبقي {product.stock} قطع فقط!</p>
         )}
-        <h3 className="mb-2 line-clamp-2 text-sm font-semibold leading-snug transition-colors group-hover:text-primary">
+        <h3 className="font-display mb-2 line-clamp-2 text-sm font-bold leading-snug transition-colors group-hover:text-primary">
           {product.name}
         </h3>
         <div className="flex flex-wrap items-baseline gap-2">

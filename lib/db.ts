@@ -1,5 +1,7 @@
 import mysql from 'mysql2/promise';
 import { randomUUID } from 'crypto';
+import { defaultSettingsInput } from '@/lib/store-defaults';
+import { categorySortIndex } from '@/lib/catalog';
 
 let pool: mysql.Pool | null = null;
 
@@ -12,7 +14,7 @@ export function getPool() {
       port: Number(process.env.DB_PORT || 3306),
       user: process.env.DB_USER || 'root',
       password: process.env.DB_PASSWORD || '',
-      database: process.env.DB_NAME || 'sedra_store',
+      database: process.env.DB_NAME || 'ink_store',
       waitForConnections: true,
       connectionLimit: 10,
       queueLimit: 0,
@@ -1014,7 +1016,7 @@ export async function createOrUpdateCustomer(customerData: any) {
         insertError?.code === 'ER_BAD_NULL_ERROR' ||
         insertError?.errno === 1048)
     ) {
-      const fallbackEmail = `guest-${phoneDigits || randomUUID().slice(0, 8)}@sedra.local`;
+      const fallbackEmail = `guest-${phoneDigits || randomUUID().slice(0, 8)}@inkstore.local`;
       return createOrUpdateCustomer({
         ...customerData,
         email: fallbackEmail,
@@ -1055,7 +1057,49 @@ export async function getSettings() {
   };
 }
 
+function settingsParams(settingsData: any) {
+  return [
+    settingsData.storeName,
+    settingsData.storeNameEn,
+    settingsData.currency,
+    settingsData.exchangeRate,
+    settingsData.freeShippingThreshold,
+    settingsData.shippingCost,
+    settingsData.contactEmail,
+    settingsData.contactPhone,
+    settingsData.whatsappNumber || null,
+    settingsData.instagramUrl || null,
+    settingsData.facebookUrl || null,
+    settingsData.whatsappUrl || null,
+    settingsData.heroTitle,
+    settingsData.heroSubtitle,
+    settingsData.announcement || null,
+    settingsData.announcementActive ? 1 : 0,
+  ];
+}
+
+const SETTINGS_COLUMNS = `store_name, store_name_en, currency, exchange_rate,
+      free_shipping_threshold, shipping_cost, contact_email,
+      contact_phone, whatsapp_number, instagram_url,
+      facebook_url, whatsapp_url, hero_title,
+      hero_subtitle, announcement, announcement_active`;
+
 export async function updateSettings(settingsData: any) {
+  const params = settingsParams(settingsData);
+  const existing = await query('SELECT id FROM settings WHERE id = 1');
+  if ((existing as any[]).length === 0) {
+    try {
+      await query(
+        `INSERT INTO settings (id, ${SETTINGS_COLUMNS})
+         VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        params
+      );
+    } catch (error: any) {
+      if (error?.code !== 'ER_DUP_ENTRY') throw error;
+    }
+    return;
+  }
+
   await query(
     `UPDATE settings SET 
       store_name = ?, store_name_en = ?, currency = ?, exchange_rate = ?,
@@ -1064,25 +1108,16 @@ export async function updateSettings(settingsData: any) {
       facebook_url = ?, whatsapp_url = ?, hero_title = ?,
       hero_subtitle = ?, announcement = ?, announcement_active = ?
      WHERE id = 1`,
-    [
-      settingsData.storeName,
-      settingsData.storeNameEn,
-      settingsData.currency,
-      settingsData.exchangeRate,
-      settingsData.freeShippingThreshold,
-      settingsData.shippingCost,
-      settingsData.contactEmail,
-      settingsData.contactPhone,
-      settingsData.whatsappNumber || null,
-      settingsData.instagramUrl || null,
-      settingsData.facebookUrl || null,
-      settingsData.whatsappUrl || null,
-      settingsData.heroTitle,
-      settingsData.heroSubtitle,
-      settingsData.announcement || null,
-      settingsData.announcementActive ? 1 : 0
-    ]
+    params
   );
+}
+
+/** Insert the INK STORE settings row when id = 1 is missing, then return it. */
+export async function ensureDefaultSettings() {
+  const current = await getSettings();
+  if (current) return current;
+  await updateSettings(defaultSettingsInput);
+  return getSettings();
 }
 
 // ================================================
@@ -1091,15 +1126,21 @@ export async function updateSettings(settingsData: any) {
 
 export async function getAllCategories() {
   const rows = await query('SELECT * FROM categories ORDER BY id');
-  
-  return (rows as any[]).map(category => ({
-    id: category.id,
-    name: category.name,
-    nameEn: category.name_en,
-    slug: category.slug,
-    image: category.image,
-    productCount: Number(category.product_count),
-  }));
+
+  return (rows as any[])
+    .map(category => ({
+      id: category.id,
+      name: category.name,
+      nameEn: category.name_en,
+      slug: category.slug,
+      image: category.image,
+      productCount: Number(category.product_count),
+    }))
+    .sort(
+      (a, b) =>
+        categorySortIndex(a.slug) - categorySortIndex(b.slug) ||
+        String(a.id).localeCompare(String(b.id))
+    );
 }
 
 // ================================================
